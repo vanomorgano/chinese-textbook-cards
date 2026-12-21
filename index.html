@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f5f0"><title>字字 · Китайские карточки</title>
+  <link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar"><a class="brand" href="#home" aria-label="На главную"><span class="brand-mark">字</span><span>字字 <small>учим по учебникам</small></span></a><button class="icon-btn" id="progressOpen" aria-label="Прогресс">◷</button></header>
+    <main>
+      <section id="home" class="view active">
+        <div class="welcome"><p class="eyebrow">ТВОЙ КИТАЙСКИЙ · ПО ПОРЯДКУ</p><h1>Слова из учебников.<br><em>В твоём темпе.</em></h1><p class="lead">Карточки, повторение и прогресс — только по выбранным книгам.</p></div>
+        <div class="stat-row"><div><strong id="knownCount">0</strong><span>знаю</span></div><div><strong id="reviewCount">0</strong><span>повторить</span></div><div><strong id="totalCount">0</strong><span>в словаре</span></div></div>
+        <div class="section-title"><div><span class="eyebrow">МОИ КНИГИ</span><h2>Выбери учебник</h2></div><span class="book-glyph">册</span></div>
+        <div class="book-list" id="bookList"></div>
+        <aside class="note"><span>✳</span><p><strong>Словарь сверяется с источником.</strong><br>После добавления списка слов здесь будут только слова из этих двух учебников.</p></aside>
+      </section>
+      <section id="deck" class="view">
+        <button class="back-link" id="backHome">← Все учебники</button>
+        <div class="deck-heading"><p class="eyebrow" id="deckBookLabel"></p><h1 id="deckTitle">Карточки</h1><p id="deckSubtitle"></p></div>
+        <div class="filters"><label>Урок<select id="lessonFilter"></select></label><label>Поиск<input id="searchInput" type="search" placeholder="Иероглиф или перевод"></label></div>
+        <div class="session-meta"><span id="cardProgress">Карточка 1 из 1</span><span id="cardSource"></span></div>
+        <article class="flashcard" id="flashcard" tabindex="0" aria-label="Карточка. Нажми, чтобы показать перевод">
+          <div class="card-top"><span id="cardLesson"></span><button id="audioBtn" class="sound-btn" aria-label="Прослушать произношение">♫</button></div>
+          <div class="card-front"><span class="hanzi" id="hanzi">你好</span><span class="tap-hint">нажми, чтобы увидеть ответ</span></div>
+          <div class="card-back" id="cardBack" hidden><span class="pinyin" id="pinyin"></span><span class="translation" id="translation"></span><span class="example" id="example"></span></div>
+        </article>
+        <div class="card-actions"><button class="action unsure" id="unsureBtn"><span>↻</span><span>Повторить</span></button><button class="action know" id="knowBtn"><span>✓</span><span>Знаю</span></button></div>
+        <p class="demo-note" id="demoNote">Демо карточки · будут заменены точным словарём учебника</p>
+      </section>
+      <section id="progress" class="view"><button class="back-link" id="progressBack">← На главную</button><p class="eyebrow">МОЯ ПРАКТИКА</p><h1>Прогресс</h1><div class="progress-panel" id="progressPanel"></div></section>
+    </main>
+    <nav class="bottom-nav"><button class="nav-item selected" id="navHome"><span>⌂</span>Главная</button><button class="nav-item" id="navReview"><span>↻</span>Повторение <b id="reviewBadge">0</b></button></nav>
+  </div>
+</body></html>
