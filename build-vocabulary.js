@@ -46,5 +46,16 @@ for (const line of raw.split(/\r?\n/)) {
 const counts = lessons.map(l => l.sections.reduce((sum, s) => sum + s.words.length, 0));
 const expected = [40, 37, 40, 39, 38, 39, 39, 38, 40, 41];
 if (JSON.stringify(counts) !== JSON.stringify(expected)) throw Error('Counts differ: ' + counts);
+for (const line of fs.readFileSync(path.join(root, 'proper-nouns.txt'), 'utf8').trim().split('\n')) {
+  if (!line || line.startsWith('#')) continue;
+  const [lessonNumber, textNumber, page, hanzi, pronunciation, translation] = line.split('|');
+  const lesson = lessons[Number(lessonNumber) - 1];
+  const section = lesson.sections[Number(textNumber) - 1];
+  section.words.push({ id: `4a-${lessonNumber}-${textNumber}-proper-${section.words.filter(word => word.proper).length + 1}`,
+    hanzi, pinyin: pronunciation, translation, lesson: Number(lessonNumber), text: Number(textNumber),
+    page: Number(page), proper: true });
+}
+sourceIndex = 0;
+for (const lesson of lessons) for (const section of lesson.sections) for (const word of section.words) word.order = ++sourceIndex;
 fs.writeFileSync(path.join(root, 'vocabulary.js'), 'const textbook4A = ' + JSON.stringify(lessons, null, 2) + ';\n');
-console.log(`Built ${sourceIndex} words across ${lessons.length} lessons.`);
+console.log(`Built ${sourceIndex} cards: ${expected.reduce((a,b)=>a+b,0)} numbered words and ${sourceIndex-391} proper nouns.`);

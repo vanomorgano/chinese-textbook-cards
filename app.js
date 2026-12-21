@@ -43,7 +43,7 @@ function renderBooks() {
     </div>
     <button class="book-card" id="open4A">
       <span class="book-cover"><span class="cover-hsk">新HSK</span><span class="cover-level">4</span><span class="cover-small">教程 · COURSE</span></span>
-      <span class="book-info"><strong>新 HSK 教程 4 上</strong><small>New HSK Course 4A · первая часть</small><span class="book-count">10 уроков · ${allWords.length} карточка</span></span><span class="book-arrow">→</span>
+      <span class="book-info"><strong>新 HSK 教程 4 上</strong><small>New HSK Course 4A · первая часть</small><span class="book-count">10 уроков · ${allWords.length} карточки</span></span><span class="book-arrow">→</span>
     </button>`;
   $('open4A').onclick = openBook;
 }
@@ -63,7 +63,7 @@ function renderLessons() {
 function openBook() {
   $('deckBookLabel').textContent = 'NEW HSK COURSE 4A';
   $('deckTitle').textContent = 'Уроки';
-  $('deckSubtitle').textContent = '391 слово · 10 уроков · 4 текста в каждом';
+  $('deckSubtitle').textContent = `${allWords.length} карточки · 10 уроков · 4 текста в каждом`;
   $('lessonOverview').hidden = false;
   $('studyPanel').hidden = true;
   renderLessons();
@@ -121,7 +121,7 @@ function renderCard() {
     return;
   }
   $('tapHint').textContent = 'нажми, чтобы увидеть ответ';
-  $('cardLesson').textContent = `Урок ${word.lesson} · текст ${word.text} · № ${word.lessonOrder}`;
+  $('cardLesson').textContent = word.proper ? `Урок ${word.lesson} · текст ${word.text} · имя собственное` : `Урок ${word.lesson} · текст ${word.text} · № ${word.lessonOrder}`;
   $('hanzi').textContent = word.hanzi;
   $('pinyin').textContent = word.pinyin;
   $('translation').textContent = word.translation;

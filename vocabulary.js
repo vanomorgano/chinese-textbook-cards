@@ -1109,6 +1109,28 @@ const textbook4A = [
             "page": 26,
             "lessonOrder": 17,
             "order": 94
+          },
+          {
+            "id": "4a-3-2-proper-1",
+            "hanzi": "微信",
+            "pinyin": "Wēixìn",
+            "translation": "WeChat",
+            "lesson": 3,
+            "text": 2,
+            "page": 27,
+            "proper": true,
+            "order": 95
+          },
+          {
+            "id": "4a-3-2-proper-2",
+            "hanzi": "支付宝",
+            "pinyin": "Zhīfùbǎo",
+            "translation": "Alipay",
+            "lesson": 3,
+            "text": 2,
+            "page": 27,
+            "proper": true,
+            "order": 96
           }
         ]
       },
@@ -1125,7 +1147,7 @@ const textbook4A = [
             "text": 3,
             "page": 28,
             "lessonOrder": 18,
-            "order": 95
+            "order": 97
           },
           {
             "id": "4a-3-3-2",
@@ -1136,7 +1158,7 @@ const textbook4A = [
             "text": 3,
             "page": 28,
             "lessonOrder": 19,
-            "order": 96
+            "order": 98
           },
           {
             "id": "4a-3-3-3",
@@ -1147,7 +1169,7 @@ const textbook4A = [
             "text": 3,
             "page": 28,
             "lessonOrder": 20,
-            "order": 97
+            "order": 99
           },
           {
             "id": "4a-3-3-4",
@@ -1158,7 +1180,7 @@ const textbook4A = [
             "text": 3,
             "page": 28,
             "lessonOrder": 21,
-            "order": 98
+            "order": 100
           },
           {
             "id": "4a-3-3-5",
@@ -1169,7 +1191,7 @@ const textbook4A = [
             "text": 3,
             "page": 28,
             "lessonOrder": 22,
-            "order": 99
+            "order": 101
           },
           {
             "id": "4a-3-3-6",
@@ -1180,7 +1202,7 @@ const textbook4A = [
             "text": 3,
             "page": 28,
             "lessonOrder": 23,
-            "order": 100
+            "order": 102
           },
           {
             "id": "4a-3-3-7",
@@ -1191,7 +1213,7 @@ const textbook4A = [
             "text": 3,
             "page": 28,
             "lessonOrder": 24,
-            "order": 101
+            "order": 103
           },
           {
             "id": "4a-3-3-8",
@@ -1202,7 +1224,7 @@ const textbook4A = [
             "text": 3,
             "page": 28,
             "lessonOrder": 25,
-            "order": 102
+            "order": 104
           },
           {
             "id": "4a-3-3-9",
@@ -1213,7 +1235,7 @@ const textbook4A = [
             "text": 3,
             "page": 28,
             "lessonOrder": 26,
-            "order": 103
+            "order": 105
           },
           {
             "id": "4a-3-3-10",
@@ -1224,7 +1246,7 @@ const textbook4A = [
             "text": 3,
             "page": 28,
             "lessonOrder": 27,
-            "order": 104
+            "order": 106
           }
         ]
       },
@@ -1241,7 +1263,7 @@ const textbook4A = [
             "text": 4,
             "page": 30,
             "lessonOrder": 28,
-            "order": 105
+            "order": 107
           },
           {
             "id": "4a-3-4-2",
@@ -1252,7 +1274,7 @@ const textbook4A = [
             "text": 4,
             "page": 30,
             "lessonOrder": 29,
-            "order": 106
+            "order": 108
           },
           {
             "id": "4a-3-4-3",
@@ -1263,7 +1285,7 @@ const textbook4A = [
             "text": 4,
             "page": 30,
             "lessonOrder": 30,
-            "order": 107
+            "order": 109
           },
           {
             "id": "4a-3-4-4",
@@ -1274,7 +1296,7 @@ const textbook4A = [
             "text": 4,
             "page": 30,
             "lessonOrder": 31,
-            "order": 108
+            "order": 110
           },
           {
             "id": "4a-3-4-5",
@@ -1285,7 +1307,7 @@ const textbook4A = [
             "text": 4,
             "page": 30,
             "lessonOrder": 32,
-            "order": 109
+            "order": 111
           },
           {
             "id": "4a-3-4-6",
@@ -1296,7 +1318,7 @@ const textbook4A = [
             "text": 4,
             "page": 30,
             "lessonOrder": 33,
-            "order": 110
+            "order": 112
           },
           {
             "id": "4a-3-4-7",
@@ -1307,7 +1329,7 @@ const textbook4A = [
             "text": 4,
             "page": 30,
             "lessonOrder": 34,
-            "order": 111
+            "order": 113
           },
           {
             "id": "4a-3-4-8",
@@ -1318,7 +1340,7 @@ const textbook4A = [
             "text": 4,
             "page": 30,
             "lessonOrder": 35,
-            "order": 112
+            "order": 114
           },
           {
             "id": "4a-3-4-9",
@@ -1329,7 +1351,7 @@ const textbook4A = [
             "text": 4,
             "page": 30,
             "lessonOrder": 36,
-            "order": 113
+            "order": 115
           },
           {
             "id": "4a-3-4-10",
@@ -1340,7 +1362,7 @@ const textbook4A = [
             "text": 4,
             "page": 30,
             "lessonOrder": 37,
-            "order": 114
+            "order": 116
           },
           {
             "id": "4a-3-4-11",
@@ -1351,7 +1373,7 @@ const textbook4A = [
             "text": 4,
             "page": 30,
             "lessonOrder": 38,
-            "order": 115
+            "order": 117
           },
           {
             "id": "4a-3-4-12",
@@ -1362,7 +1384,7 @@ const textbook4A = [
             "text": 4,
             "page": 30,
             "lessonOrder": 39,
-            "order": 116
+            "order": 118
           },
           {
             "id": "4a-3-4-13",
@@ -1373,7 +1395,7 @@ const textbook4A = [
             "text": 4,
             "page": 30,
             "lessonOrder": 40,
-            "order": 117
+            "order": 119
           }
         ]
       }
@@ -1397,7 +1419,7 @@ const textbook4A = [
             "text": 1,
             "page": 36,
             "lessonOrder": 1,
-            "order": 118
+            "order": 120
           },
           {
             "id": "4a-4-1-2",
@@ -1408,7 +1430,7 @@ const textbook4A = [
             "text": 1,
             "page": 36,
             "lessonOrder": 2,
-            "order": 119
+            "order": 121
           },
           {
             "id": "4a-4-1-3",
@@ -1419,7 +1441,7 @@ const textbook4A = [
             "text": 1,
             "page": 36,
             "lessonOrder": 3,
-            "order": 120
+            "order": 122
           },
           {
             "id": "4a-4-1-4",
@@ -1430,7 +1452,7 @@ const textbook4A = [
             "text": 1,
             "page": 36,
             "lessonOrder": 4,
-            "order": 121
+            "order": 123
           },
           {
             "id": "4a-4-1-5",
@@ -1441,7 +1463,7 @@ const textbook4A = [
             "text": 1,
             "page": 36,
             "lessonOrder": 5,
-            "order": 122
+            "order": 124
           },
           {
             "id": "4a-4-1-6",
@@ -1452,7 +1474,7 @@ const textbook4A = [
             "text": 1,
             "page": 36,
             "lessonOrder": 6,
-            "order": 123
+            "order": 125
           },
           {
             "id": "4a-4-1-7",
@@ -1463,7 +1485,7 @@ const textbook4A = [
             "text": 1,
             "page": 36,
             "lessonOrder": 7,
-            "order": 124
+            "order": 126
           },
           {
             "id": "4a-4-1-8",
@@ -1474,7 +1496,7 @@ const textbook4A = [
             "text": 1,
             "page": 36,
             "lessonOrder": 8,
-            "order": 125
+            "order": 127
           },
           {
             "id": "4a-4-1-9",
@@ -1485,7 +1507,7 @@ const textbook4A = [
             "text": 1,
             "page": 36,
             "lessonOrder": 9,
-            "order": 126
+            "order": 128
           }
         ]
       },
@@ -1502,7 +1524,7 @@ const textbook4A = [
             "text": 2,
             "page": 38,
             "lessonOrder": 10,
-            "order": 127
+            "order": 129
           },
           {
             "id": "4a-4-2-2",
@@ -1513,7 +1535,7 @@ const textbook4A = [
             "text": 2,
             "page": 38,
             "lessonOrder": 11,
-            "order": 128
+            "order": 130
           },
           {
             "id": "4a-4-2-3",
@@ -1524,7 +1546,7 @@ const textbook4A = [
             "text": 2,
             "page": 38,
             "lessonOrder": 12,
-            "order": 129
+            "order": 131
           },
           {
             "id": "4a-4-2-4",
@@ -1535,7 +1557,7 @@ const textbook4A = [
             "text": 2,
             "page": 38,
             "lessonOrder": 13,
-            "order": 130
+            "order": 132
           },
           {
             "id": "4a-4-2-5",
@@ -1546,7 +1568,7 @@ const textbook4A = [
             "text": 2,
             "page": 38,
             "lessonOrder": 14,
-            "order": 131
+            "order": 133
           },
           {
             "id": "4a-4-2-6",
@@ -1557,7 +1579,7 @@ const textbook4A = [
             "text": 2,
             "page": 38,
             "lessonOrder": 15,
-            "order": 132
+            "order": 134
           },
           {
             "id": "4a-4-2-7",
@@ -1568,7 +1590,7 @@ const textbook4A = [
             "text": 2,
             "page": 38,
             "lessonOrder": 16,
-            "order": 133
+            "order": 135
           },
           {
             "id": "4a-4-2-8",
@@ -1579,7 +1601,7 @@ const textbook4A = [
             "text": 2,
             "page": 38,
             "lessonOrder": 17,
-            "order": 134
+            "order": 136
           },
           {
             "id": "4a-4-2-9",
@@ -1590,7 +1612,7 @@ const textbook4A = [
             "text": 2,
             "page": 38,
             "lessonOrder": 18,
-            "order": 135
+            "order": 137
           }
         ]
       },
@@ -1607,7 +1629,7 @@ const textbook4A = [
             "text": 3,
             "page": 40,
             "lessonOrder": 19,
-            "order": 136
+            "order": 138
           },
           {
             "id": "4a-4-3-2",
@@ -1618,7 +1640,7 @@ const textbook4A = [
             "text": 3,
             "page": 40,
             "lessonOrder": 20,
-            "order": 137
+            "order": 139
           },
           {
             "id": "4a-4-3-3",
@@ -1629,7 +1651,7 @@ const textbook4A = [
             "text": 3,
             "page": 40,
             "lessonOrder": 21,
-            "order": 138
+            "order": 140
           },
           {
             "id": "4a-4-3-4",
@@ -1640,7 +1662,7 @@ const textbook4A = [
             "text": 3,
             "page": 40,
             "lessonOrder": 22,
-            "order": 139
+            "order": 141
           },
           {
             "id": "4a-4-3-5",
@@ -1651,7 +1673,7 @@ const textbook4A = [
             "text": 3,
             "page": 40,
             "lessonOrder": 23,
-            "order": 140
+            "order": 142
           },
           {
             "id": "4a-4-3-6",
@@ -1662,7 +1684,7 @@ const textbook4A = [
             "text": 3,
             "page": 40,
             "lessonOrder": 24,
-            "order": 141
+            "order": 143
           },
           {
             "id": "4a-4-3-7",
@@ -1673,7 +1695,7 @@ const textbook4A = [
             "text": 3,
             "page": 40,
             "lessonOrder": 25,
-            "order": 142
+            "order": 144
           },
           {
             "id": "4a-4-3-8",
@@ -1684,7 +1706,7 @@ const textbook4A = [
             "text": 3,
             "page": 40,
             "lessonOrder": 26,
-            "order": 143
+            "order": 145
           },
           {
             "id": "4a-4-3-9",
@@ -1695,7 +1717,7 @@ const textbook4A = [
             "text": 3,
             "page": 40,
             "lessonOrder": 27,
-            "order": 144
+            "order": 146
           },
           {
             "id": "4a-4-3-10",
@@ -1706,7 +1728,7 @@ const textbook4A = [
             "text": 3,
             "page": 40,
             "lessonOrder": 28,
-            "order": 145
+            "order": 147
           }
         ]
       },
@@ -1723,7 +1745,7 @@ const textbook4A = [
             "text": 4,
             "page": 42,
             "lessonOrder": 29,
-            "order": 146
+            "order": 148
           },
           {
             "id": "4a-4-4-2",
@@ -1734,7 +1756,7 @@ const textbook4A = [
             "text": 4,
             "page": 42,
             "lessonOrder": 30,
-            "order": 147
+            "order": 149
           },
           {
             "id": "4a-4-4-3",
@@ -1745,7 +1767,7 @@ const textbook4A = [
             "text": 4,
             "page": 42,
             "lessonOrder": 31,
-            "order": 148
+            "order": 150
           },
           {
             "id": "4a-4-4-4",
@@ -1756,7 +1778,7 @@ const textbook4A = [
             "text": 4,
             "page": 42,
             "lessonOrder": 32,
-            "order": 149
+            "order": 151
           },
           {
             "id": "4a-4-4-5",
@@ -1767,7 +1789,7 @@ const textbook4A = [
             "text": 4,
             "page": 42,
             "lessonOrder": 33,
-            "order": 150
+            "order": 152
           },
           {
             "id": "4a-4-4-6",
@@ -1778,7 +1800,7 @@ const textbook4A = [
             "text": 4,
             "page": 42,
             "lessonOrder": 34,
-            "order": 151
+            "order": 153
           },
           {
             "id": "4a-4-4-7",
@@ -1789,7 +1811,7 @@ const textbook4A = [
             "text": 4,
             "page": 42,
             "lessonOrder": 35,
-            "order": 152
+            "order": 154
           },
           {
             "id": "4a-4-4-8",
@@ -1800,7 +1822,7 @@ const textbook4A = [
             "text": 4,
             "page": 42,
             "lessonOrder": 36,
-            "order": 153
+            "order": 155
           },
           {
             "id": "4a-4-4-9",
@@ -1811,7 +1833,7 @@ const textbook4A = [
             "text": 4,
             "page": 42,
             "lessonOrder": 37,
-            "order": 154
+            "order": 156
           },
           {
             "id": "4a-4-4-10",
@@ -1822,7 +1844,7 @@ const textbook4A = [
             "text": 4,
             "page": 42,
             "lessonOrder": 38,
-            "order": 155
+            "order": 157
           },
           {
             "id": "4a-4-4-11",
@@ -1833,7 +1855,7 @@ const textbook4A = [
             "text": 4,
             "page": 42,
             "lessonOrder": 39,
-            "order": 156
+            "order": 158
           }
         ]
       }
@@ -1857,7 +1879,7 @@ const textbook4A = [
             "text": 1,
             "page": 49,
             "lessonOrder": 1,
-            "order": 157
+            "order": 159
           },
           {
             "id": "4a-5-1-2",
@@ -1868,7 +1890,7 @@ const textbook4A = [
             "text": 1,
             "page": 49,
             "lessonOrder": 2,
-            "order": 158
+            "order": 160
           },
           {
             "id": "4a-5-1-3",
@@ -1879,7 +1901,7 @@ const textbook4A = [
             "text": 1,
             "page": 49,
             "lessonOrder": 3,
-            "order": 159
+            "order": 161
           },
           {
             "id": "4a-5-1-4",
@@ -1890,7 +1912,7 @@ const textbook4A = [
             "text": 1,
             "page": 49,
             "lessonOrder": 4,
-            "order": 160
+            "order": 162
           },
           {
             "id": "4a-5-1-5",
@@ -1901,7 +1923,7 @@ const textbook4A = [
             "text": 1,
             "page": 49,
             "lessonOrder": 5,
-            "order": 161
+            "order": 163
           },
           {
             "id": "4a-5-1-6",
@@ -1912,7 +1934,7 @@ const textbook4A = [
             "text": 1,
             "page": 49,
             "lessonOrder": 6,
-            "order": 162
+            "order": 164
           },
           {
             "id": "4a-5-1-7",
@@ -1923,7 +1945,7 @@ const textbook4A = [
             "text": 1,
             "page": 49,
             "lessonOrder": 7,
-            "order": 163
+            "order": 165
           },
           {
             "id": "4a-5-1-8",
@@ -1934,7 +1956,7 @@ const textbook4A = [
             "text": 1,
             "page": 49,
             "lessonOrder": 8,
-            "order": 164
+            "order": 166
           },
           {
             "id": "4a-5-1-9",
@@ -1945,7 +1967,7 @@ const textbook4A = [
             "text": 1,
             "page": 49,
             "lessonOrder": 9,
-            "order": 165
+            "order": 167
           },
           {
             "id": "4a-5-1-10",
@@ -1956,7 +1978,18 @@ const textbook4A = [
             "text": 1,
             "page": 49,
             "lessonOrder": 10,
-            "order": 166
+            "order": 168
+          },
+          {
+            "id": "4a-5-1-proper-1",
+            "hanzi": "水煮鱼",
+            "pinyin": "Shuǐzhǔyú",
+            "translation": "рыба в остром масле по-сычуаньски",
+            "lesson": 5,
+            "text": 1,
+            "page": 49,
+            "proper": true,
+            "order": 169
           }
         ]
       },
@@ -1973,7 +2006,7 @@ const textbook4A = [
             "text": 2,
             "page": 51,
             "lessonOrder": 11,
-            "order": 167
+            "order": 170
           },
           {
             "id": "4a-5-2-2",
@@ -1984,7 +2017,7 @@ const textbook4A = [
             "text": 2,
             "page": 51,
             "lessonOrder": 12,
-            "order": 168
+            "order": 171
           },
           {
             "id": "4a-5-2-3",
@@ -1995,7 +2028,7 @@ const textbook4A = [
             "text": 2,
             "page": 51,
             "lessonOrder": 13,
-            "order": 169
+            "order": 172
           },
           {
             "id": "4a-5-2-4",
@@ -2006,7 +2039,7 @@ const textbook4A = [
             "text": 2,
             "page": 51,
             "lessonOrder": 14,
-            "order": 170
+            "order": 173
           },
           {
             "id": "4a-5-2-5",
@@ -2017,7 +2050,7 @@ const textbook4A = [
             "text": 2,
             "page": 51,
             "lessonOrder": 15,
-            "order": 171
+            "order": 174
           },
           {
             "id": "4a-5-2-6",
@@ -2028,7 +2061,7 @@ const textbook4A = [
             "text": 2,
             "page": 51,
             "lessonOrder": 16,
-            "order": 172
+            "order": 175
           },
           {
             "id": "4a-5-2-7",
@@ -2039,7 +2072,7 @@ const textbook4A = [
             "text": 2,
             "page": 51,
             "lessonOrder": 17,
-            "order": 173
+            "order": 176
           }
         ]
       },
@@ -2056,7 +2089,7 @@ const textbook4A = [
             "text": 3,
             "page": 52,
             "lessonOrder": 18,
-            "order": 174
+            "order": 177
           },
           {
             "id": "4a-5-3-2",
@@ -2067,7 +2100,7 @@ const textbook4A = [
             "text": 3,
             "page": 52,
             "lessonOrder": 19,
-            "order": 175
+            "order": 178
           },
           {
             "id": "4a-5-3-3",
@@ -2078,7 +2111,7 @@ const textbook4A = [
             "text": 3,
             "page": 52,
             "lessonOrder": 20,
-            "order": 176
+            "order": 179
           },
           {
             "id": "4a-5-3-4",
@@ -2089,7 +2122,7 @@ const textbook4A = [
             "text": 3,
             "page": 52,
             "lessonOrder": 21,
-            "order": 177
+            "order": 180
           },
           {
             "id": "4a-5-3-5",
@@ -2100,7 +2133,7 @@ const textbook4A = [
             "text": 3,
             "page": 52,
             "lessonOrder": 22,
-            "order": 178
+            "order": 181
           },
           {
             "id": "4a-5-3-6",
@@ -2111,7 +2144,7 @@ const textbook4A = [
             "text": 3,
             "page": 52,
             "lessonOrder": 23,
-            "order": 179
+            "order": 182
           },
           {
             "id": "4a-5-3-7",
@@ -2122,7 +2155,7 @@ const textbook4A = [
             "text": 3,
             "page": 52,
             "lessonOrder": 24,
-            "order": 180
+            "order": 183
           },
           {
             "id": "4a-5-3-8",
@@ -2133,7 +2166,7 @@ const textbook4A = [
             "text": 3,
             "page": 52,
             "lessonOrder": 25,
-            "order": 181
+            "order": 184
           },
           {
             "id": "4a-5-3-9",
@@ -2144,7 +2177,62 @@ const textbook4A = [
             "text": 3,
             "page": 52,
             "lessonOrder": 26,
-            "order": 182
+            "order": 185
+          },
+          {
+            "id": "4a-5-3-proper-1",
+            "hanzi": "辣子鸡",
+            "pinyin": "Làzǐjī",
+            "translation": "острая курица с перцем",
+            "lesson": 5,
+            "text": 3,
+            "page": 53,
+            "proper": true,
+            "order": 186
+          },
+          {
+            "id": "4a-5-3-proper-2",
+            "hanzi": "松鼠鳜鱼",
+            "pinyin": "Sōngshǔ Guìyú",
+            "translation": "рыба в форме белки",
+            "lesson": 5,
+            "text": 3,
+            "page": 53,
+            "proper": true,
+            "order": 187
+          },
+          {
+            "id": "4a-5-3-proper-3",
+            "hanzi": "红烧羊肉",
+            "pinyin": "Hóngshāo Yángròu",
+            "translation": "тушёная баранина в соусе",
+            "lesson": 5,
+            "text": 3,
+            "page": 53,
+            "proper": true,
+            "order": 188
+          },
+          {
+            "id": "4a-5-3-proper-4",
+            "hanzi": "贵州",
+            "pinyin": "Guìzhōu",
+            "translation": "провинция Гуйчжоу",
+            "lesson": 5,
+            "text": 3,
+            "page": 53,
+            "proper": true,
+            "order": 189
+          },
+          {
+            "id": "4a-5-3-proper-5",
+            "hanzi": "酸汤米线",
+            "pinyin": "Suāntāng Mǐxiàn",
+            "translation": "рисовая лапша в кислом бульоне",
+            "lesson": 5,
+            "text": 3,
+            "page": 53,
+            "proper": true,
+            "order": 190
           }
         ]
       },
@@ -2161,7 +2249,7 @@ const textbook4A = [
             "text": 4,
             "page": 54,
             "lessonOrder": 27,
-            "order": 183
+            "order": 191
           },
           {
             "id": "4a-5-4-2",
@@ -2172,7 +2260,7 @@ const textbook4A = [
             "text": 4,
             "page": 54,
             "lessonOrder": 28,
-            "order": 184
+            "order": 192
           },
           {
             "id": "4a-5-4-3",
@@ -2183,7 +2271,7 @@ const textbook4A = [
             "text": 4,
             "page": 54,
             "lessonOrder": 29,
-            "order": 185
+            "order": 193
           },
           {
             "id": "4a-5-4-4",
@@ -2194,7 +2282,7 @@ const textbook4A = [
             "text": 4,
             "page": 54,
             "lessonOrder": 30,
-            "order": 186
+            "order": 194
           },
           {
             "id": "4a-5-4-5",
@@ -2205,7 +2293,7 @@ const textbook4A = [
             "text": 4,
             "page": 54,
             "lessonOrder": 31,
-            "order": 187
+            "order": 195
           },
           {
             "id": "4a-5-4-6",
@@ -2216,7 +2304,7 @@ const textbook4A = [
             "text": 4,
             "page": 54,
             "lessonOrder": 32,
-            "order": 188
+            "order": 196
           },
           {
             "id": "4a-5-4-7",
@@ -2227,7 +2315,7 @@ const textbook4A = [
             "text": 4,
             "page": 54,
             "lessonOrder": 33,
-            "order": 189
+            "order": 197
           },
           {
             "id": "4a-5-4-8",
@@ -2238,7 +2326,7 @@ const textbook4A = [
             "text": 4,
             "page": 54,
             "lessonOrder": 34,
-            "order": 190
+            "order": 198
           },
           {
             "id": "4a-5-4-9",
@@ -2249,7 +2337,7 @@ const textbook4A = [
             "text": 4,
             "page": 54,
             "lessonOrder": 35,
-            "order": 191
+            "order": 199
           },
           {
             "id": "4a-5-4-10",
@@ -2260,7 +2348,7 @@ const textbook4A = [
             "text": 4,
             "page": 54,
             "lessonOrder": 36,
-            "order": 192
+            "order": 200
           },
           {
             "id": "4a-5-4-11",
@@ -2271,7 +2359,7 @@ const textbook4A = [
             "text": 4,
             "page": 54,
             "lessonOrder": 37,
-            "order": 193
+            "order": 201
           },
           {
             "id": "4a-5-4-12",
@@ -2282,7 +2370,7 @@ const textbook4A = [
             "text": 4,
             "page": 54,
             "lessonOrder": 38,
-            "order": 194
+            "order": 202
           }
         ]
       }
@@ -2306,7 +2394,7 @@ const textbook4A = [
             "text": 1,
             "page": 60,
             "lessonOrder": 1,
-            "order": 195
+            "order": 203
           },
           {
             "id": "4a-6-1-2",
@@ -2317,7 +2405,7 @@ const textbook4A = [
             "text": 1,
             "page": 60,
             "lessonOrder": 2,
-            "order": 196
+            "order": 204
           },
           {
             "id": "4a-6-1-3",
@@ -2328,7 +2416,7 @@ const textbook4A = [
             "text": 1,
             "page": 60,
             "lessonOrder": 3,
-            "order": 197
+            "order": 205
           },
           {
             "id": "4a-6-1-4",
@@ -2339,7 +2427,7 @@ const textbook4A = [
             "text": 1,
             "page": 60,
             "lessonOrder": 4,
-            "order": 198
+            "order": 206
           },
           {
             "id": "4a-6-1-5",
@@ -2350,7 +2438,7 @@ const textbook4A = [
             "text": 1,
             "page": 60,
             "lessonOrder": 5,
-            "order": 199
+            "order": 207
           },
           {
             "id": "4a-6-1-6",
@@ -2361,7 +2449,7 @@ const textbook4A = [
             "text": 1,
             "page": 60,
             "lessonOrder": 6,
-            "order": 200
+            "order": 208
           },
           {
             "id": "4a-6-1-7",
@@ -2372,7 +2460,7 @@ const textbook4A = [
             "text": 1,
             "page": 60,
             "lessonOrder": 7,
-            "order": 201
+            "order": 209
           }
         ]
       },
@@ -2389,7 +2477,7 @@ const textbook4A = [
             "text": 2,
             "page": 62,
             "lessonOrder": 8,
-            "order": 202
+            "order": 210
           },
           {
             "id": "4a-6-2-2",
@@ -2400,7 +2488,7 @@ const textbook4A = [
             "text": 2,
             "page": 62,
             "lessonOrder": 9,
-            "order": 203
+            "order": 211
           },
           {
             "id": "4a-6-2-3",
@@ -2411,7 +2499,7 @@ const textbook4A = [
             "text": 2,
             "page": 62,
             "lessonOrder": 10,
-            "order": 204
+            "order": 212
           },
           {
             "id": "4a-6-2-4",
@@ -2422,7 +2510,7 @@ const textbook4A = [
             "text": 2,
             "page": 62,
             "lessonOrder": 11,
-            "order": 205
+            "order": 213
           },
           {
             "id": "4a-6-2-5",
@@ -2433,7 +2521,7 @@ const textbook4A = [
             "text": 2,
             "page": 62,
             "lessonOrder": 12,
-            "order": 206
+            "order": 214
           },
           {
             "id": "4a-6-2-6",
@@ -2444,7 +2532,7 @@ const textbook4A = [
             "text": 2,
             "page": 62,
             "lessonOrder": 13,
-            "order": 207
+            "order": 215
           },
           {
             "id": "4a-6-2-7",
@@ -2455,7 +2543,7 @@ const textbook4A = [
             "text": 2,
             "page": 62,
             "lessonOrder": 14,
-            "order": 208
+            "order": 216
           },
           {
             "id": "4a-6-2-8",
@@ -2466,7 +2554,7 @@ const textbook4A = [
             "text": 2,
             "page": 62,
             "lessonOrder": 15,
-            "order": 209
+            "order": 217
           },
           {
             "id": "4a-6-2-9",
@@ -2477,7 +2565,7 @@ const textbook4A = [
             "text": 2,
             "page": 62,
             "lessonOrder": 16,
-            "order": 210
+            "order": 218
           }
         ]
       },
@@ -2494,7 +2582,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 17,
-            "order": 211
+            "order": 219
           },
           {
             "id": "4a-6-3-2",
@@ -2505,7 +2593,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 18,
-            "order": 212
+            "order": 220
           },
           {
             "id": "4a-6-3-3",
@@ -2516,7 +2604,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 19,
-            "order": 213
+            "order": 221
           },
           {
             "id": "4a-6-3-4",
@@ -2527,7 +2615,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 20,
-            "order": 214
+            "order": 222
           },
           {
             "id": "4a-6-3-5",
@@ -2538,7 +2626,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 21,
-            "order": 215
+            "order": 223
           },
           {
             "id": "4a-6-3-6",
@@ -2549,7 +2637,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 22,
-            "order": 216
+            "order": 224
           },
           {
             "id": "4a-6-3-7",
@@ -2560,7 +2648,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 23,
-            "order": 217
+            "order": 225
           },
           {
             "id": "4a-6-3-8",
@@ -2571,7 +2659,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 24,
-            "order": 218
+            "order": 226
           },
           {
             "id": "4a-6-3-9",
@@ -2582,7 +2670,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 25,
-            "order": 219
+            "order": 227
           },
           {
             "id": "4a-6-3-10",
@@ -2593,7 +2681,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 26,
-            "order": 220
+            "order": 228
           },
           {
             "id": "4a-6-3-11",
@@ -2604,7 +2692,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 27,
-            "order": 221
+            "order": 229
           },
           {
             "id": "4a-6-3-12",
@@ -2615,7 +2703,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 28,
-            "order": 222
+            "order": 230
           },
           {
             "id": "4a-6-3-13",
@@ -2626,7 +2714,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 29,
-            "order": 223
+            "order": 231
           },
           {
             "id": "4a-6-3-14",
@@ -2637,7 +2725,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 30,
-            "order": 224
+            "order": 232
           },
           {
             "id": "4a-6-3-15",
@@ -2648,7 +2736,7 @@ const textbook4A = [
             "text": 3,
             "page": 64,
             "lessonOrder": 31,
-            "order": 225
+            "order": 233
           }
         ]
       },
@@ -2665,7 +2753,7 @@ const textbook4A = [
             "text": 4,
             "page": 66,
             "lessonOrder": 32,
-            "order": 226
+            "order": 234
           },
           {
             "id": "4a-6-4-2",
@@ -2676,7 +2764,7 @@ const textbook4A = [
             "text": 4,
             "page": 66,
             "lessonOrder": 33,
-            "order": 227
+            "order": 235
           },
           {
             "id": "4a-6-4-3",
@@ -2687,7 +2775,7 @@ const textbook4A = [
             "text": 4,
             "page": 66,
             "lessonOrder": 34,
-            "order": 228
+            "order": 236
           },
           {
             "id": "4a-6-4-4",
@@ -2698,7 +2786,7 @@ const textbook4A = [
             "text": 4,
             "page": 66,
             "lessonOrder": 35,
-            "order": 229
+            "order": 237
           },
           {
             "id": "4a-6-4-5",
@@ -2709,7 +2797,7 @@ const textbook4A = [
             "text": 4,
             "page": 66,
             "lessonOrder": 36,
-            "order": 230
+            "order": 238
           },
           {
             "id": "4a-6-4-6",
@@ -2720,7 +2808,7 @@ const textbook4A = [
             "text": 4,
             "page": 66,
             "lessonOrder": 37,
-            "order": 231
+            "order": 239
           },
           {
             "id": "4a-6-4-7",
@@ -2731,7 +2819,7 @@ const textbook4A = [
             "text": 4,
             "page": 66,
             "lessonOrder": 38,
-            "order": 232
+            "order": 240
           },
           {
             "id": "4a-6-4-8",
@@ -2742,7 +2830,7 @@ const textbook4A = [
             "text": 4,
             "page": 66,
             "lessonOrder": 39,
-            "order": 233
+            "order": 241
           }
         ]
       }
@@ -2766,7 +2854,7 @@ const textbook4A = [
             "text": 1,
             "page": 72,
             "lessonOrder": 1,
-            "order": 234
+            "order": 242
           },
           {
             "id": "4a-7-1-2",
@@ -2777,7 +2865,7 @@ const textbook4A = [
             "text": 1,
             "page": 72,
             "lessonOrder": 2,
-            "order": 235
+            "order": 243
           },
           {
             "id": "4a-7-1-3",
@@ -2788,7 +2876,7 @@ const textbook4A = [
             "text": 1,
             "page": 72,
             "lessonOrder": 3,
-            "order": 236
+            "order": 244
           },
           {
             "id": "4a-7-1-4",
@@ -2799,7 +2887,7 @@ const textbook4A = [
             "text": 1,
             "page": 72,
             "lessonOrder": 4,
-            "order": 237
+            "order": 245
           },
           {
             "id": "4a-7-1-5",
@@ -2810,7 +2898,7 @@ const textbook4A = [
             "text": 1,
             "page": 72,
             "lessonOrder": 5,
-            "order": 238
+            "order": 246
           },
           {
             "id": "4a-7-1-6",
@@ -2821,7 +2909,7 @@ const textbook4A = [
             "text": 1,
             "page": 72,
             "lessonOrder": 6,
-            "order": 239
+            "order": 247
           },
           {
             "id": "4a-7-1-7",
@@ -2832,7 +2920,7 @@ const textbook4A = [
             "text": 1,
             "page": 72,
             "lessonOrder": 7,
-            "order": 240
+            "order": 248
           },
           {
             "id": "4a-7-1-8",
@@ -2843,7 +2931,7 @@ const textbook4A = [
             "text": 1,
             "page": 72,
             "lessonOrder": 8,
-            "order": 241
+            "order": 249
           },
           {
             "id": "4a-7-1-9",
@@ -2854,7 +2942,7 @@ const textbook4A = [
             "text": 1,
             "page": 72,
             "lessonOrder": 9,
-            "order": 242
+            "order": 250
           },
           {
             "id": "4a-7-1-10",
@@ -2865,7 +2953,7 @@ const textbook4A = [
             "text": 1,
             "page": 72,
             "lessonOrder": 10,
-            "order": 243
+            "order": 251
           },
           {
             "id": "4a-7-1-11",
@@ -2876,7 +2964,7 @@ const textbook4A = [
             "text": 1,
             "page": 72,
             "lessonOrder": 11,
-            "order": 244
+            "order": 252
           },
           {
             "id": "4a-7-1-12",
@@ -2887,7 +2975,7 @@ const textbook4A = [
             "text": 1,
             "page": 72,
             "lessonOrder": 12,
-            "order": 245
+            "order": 253
           }
         ]
       },
@@ -2904,7 +2992,7 @@ const textbook4A = [
             "text": 2,
             "page": 74,
             "lessonOrder": 13,
-            "order": 246
+            "order": 254
           },
           {
             "id": "4a-7-2-2",
@@ -2915,7 +3003,7 @@ const textbook4A = [
             "text": 2,
             "page": 74,
             "lessonOrder": 14,
-            "order": 247
+            "order": 255
           },
           {
             "id": "4a-7-2-3",
@@ -2926,7 +3014,7 @@ const textbook4A = [
             "text": 2,
             "page": 74,
             "lessonOrder": 15,
-            "order": 248
+            "order": 256
           },
           {
             "id": "4a-7-2-4",
@@ -2937,7 +3025,7 @@ const textbook4A = [
             "text": 2,
             "page": 74,
             "lessonOrder": 16,
-            "order": 249
+            "order": 257
           },
           {
             "id": "4a-7-2-5",
@@ -2948,7 +3036,7 @@ const textbook4A = [
             "text": 2,
             "page": 74,
             "lessonOrder": 17,
-            "order": 250
+            "order": 258
           },
           {
             "id": "4a-7-2-6",
@@ -2959,7 +3047,7 @@ const textbook4A = [
             "text": 2,
             "page": 74,
             "lessonOrder": 18,
-            "order": 251
+            "order": 259
           },
           {
             "id": "4a-7-2-7",
@@ -2970,7 +3058,7 @@ const textbook4A = [
             "text": 2,
             "page": 74,
             "lessonOrder": 19,
-            "order": 252
+            "order": 260
           },
           {
             "id": "4a-7-2-8",
@@ -2981,7 +3069,7 @@ const textbook4A = [
             "text": 2,
             "page": 74,
             "lessonOrder": 20,
-            "order": 253
+            "order": 261
           }
         ]
       },
@@ -2998,7 +3086,7 @@ const textbook4A = [
             "text": 3,
             "page": 76,
             "lessonOrder": 21,
-            "order": 254
+            "order": 262
           },
           {
             "id": "4a-7-3-2",
@@ -3009,7 +3097,7 @@ const textbook4A = [
             "text": 3,
             "page": 76,
             "lessonOrder": 22,
-            "order": 255
+            "order": 263
           },
           {
             "id": "4a-7-3-3",
@@ -3020,7 +3108,7 @@ const textbook4A = [
             "text": 3,
             "page": 76,
             "lessonOrder": 23,
-            "order": 256
+            "order": 264
           },
           {
             "id": "4a-7-3-4",
@@ -3031,7 +3119,7 @@ const textbook4A = [
             "text": 3,
             "page": 76,
             "lessonOrder": 24,
-            "order": 257
+            "order": 265
           },
           {
             "id": "4a-7-3-5",
@@ -3042,7 +3130,7 @@ const textbook4A = [
             "text": 3,
             "page": 76,
             "lessonOrder": 25,
-            "order": 258
+            "order": 266
           },
           {
             "id": "4a-7-3-6",
@@ -3053,7 +3141,7 @@ const textbook4A = [
             "text": 3,
             "page": 76,
             "lessonOrder": 26,
-            "order": 259
+            "order": 267
           },
           {
             "id": "4a-7-3-7",
@@ -3064,7 +3152,7 @@ const textbook4A = [
             "text": 3,
             "page": 76,
             "lessonOrder": 27,
-            "order": 260
+            "order": 268
           },
           {
             "id": "4a-7-3-8",
@@ -3075,7 +3163,7 @@ const textbook4A = [
             "text": 3,
             "page": 76,
             "lessonOrder": 28,
-            "order": 261
+            "order": 269
           },
           {
             "id": "4a-7-3-9",
@@ -3086,7 +3174,7 @@ const textbook4A = [
             "text": 3,
             "page": 76,
             "lessonOrder": 29,
-            "order": 262
+            "order": 270
           },
           {
             "id": "4a-7-3-10",
@@ -3097,7 +3185,7 @@ const textbook4A = [
             "text": 3,
             "page": 76,
             "lessonOrder": 30,
-            "order": 263
+            "order": 271
           }
         ]
       },
@@ -3114,7 +3202,7 @@ const textbook4A = [
             "text": 4,
             "page": 78,
             "lessonOrder": 31,
-            "order": 264
+            "order": 272
           },
           {
             "id": "4a-7-4-2",
@@ -3125,7 +3213,7 @@ const textbook4A = [
             "text": 4,
             "page": 78,
             "lessonOrder": 32,
-            "order": 265
+            "order": 273
           },
           {
             "id": "4a-7-4-3",
@@ -3136,7 +3224,7 @@ const textbook4A = [
             "text": 4,
             "page": 78,
             "lessonOrder": 33,
-            "order": 266
+            "order": 274
           },
           {
             "id": "4a-7-4-4",
@@ -3147,7 +3235,7 @@ const textbook4A = [
             "text": 4,
             "page": 78,
             "lessonOrder": 34,
-            "order": 267
+            "order": 275
           },
           {
             "id": "4a-7-4-5",
@@ -3158,7 +3246,7 @@ const textbook4A = [
             "text": 4,
             "page": 78,
             "lessonOrder": 35,
-            "order": 268
+            "order": 276
           },
           {
             "id": "4a-7-4-6",
@@ -3169,7 +3257,7 @@ const textbook4A = [
             "text": 4,
             "page": 78,
             "lessonOrder": 36,
-            "order": 269
+            "order": 277
           },
           {
             "id": "4a-7-4-7",
@@ -3180,7 +3268,7 @@ const textbook4A = [
             "text": 4,
             "page": 78,
             "lessonOrder": 37,
-            "order": 270
+            "order": 278
           },
           {
             "id": "4a-7-4-8",
@@ -3191,7 +3279,7 @@ const textbook4A = [
             "text": 4,
             "page": 78,
             "lessonOrder": 38,
-            "order": 271
+            "order": 279
           },
           {
             "id": "4a-7-4-9",
@@ -3202,7 +3290,7 @@ const textbook4A = [
             "text": 4,
             "page": 78,
             "lessonOrder": 39,
-            "order": 272
+            "order": 280
           }
         ]
       }
@@ -3226,7 +3314,7 @@ const textbook4A = [
             "text": 1,
             "page": 84,
             "lessonOrder": 1,
-            "order": 273
+            "order": 281
           },
           {
             "id": "4a-8-1-2",
@@ -3237,7 +3325,7 @@ const textbook4A = [
             "text": 1,
             "page": 84,
             "lessonOrder": 2,
-            "order": 274
+            "order": 282
           },
           {
             "id": "4a-8-1-3",
@@ -3248,7 +3336,7 @@ const textbook4A = [
             "text": 1,
             "page": 84,
             "lessonOrder": 3,
-            "order": 275
+            "order": 283
           },
           {
             "id": "4a-8-1-4",
@@ -3259,7 +3347,7 @@ const textbook4A = [
             "text": 1,
             "page": 84,
             "lessonOrder": 4,
-            "order": 276
+            "order": 284
           },
           {
             "id": "4a-8-1-5",
@@ -3270,7 +3358,7 @@ const textbook4A = [
             "text": 1,
             "page": 84,
             "lessonOrder": 5,
-            "order": 277
+            "order": 285
           },
           {
             "id": "4a-8-1-6",
@@ -3281,7 +3369,7 @@ const textbook4A = [
             "text": 1,
             "page": 84,
             "lessonOrder": 6,
-            "order": 278
+            "order": 286
           },
           {
             "id": "4a-8-1-7",
@@ -3292,7 +3380,7 @@ const textbook4A = [
             "text": 1,
             "page": 84,
             "lessonOrder": 7,
-            "order": 279
+            "order": 287
           },
           {
             "id": "4a-8-1-8",
@@ -3303,7 +3391,7 @@ const textbook4A = [
             "text": 1,
             "page": 84,
             "lessonOrder": 8,
-            "order": 280
+            "order": 288
           },
           {
             "id": "4a-8-1-9",
@@ -3314,7 +3402,7 @@ const textbook4A = [
             "text": 1,
             "page": 84,
             "lessonOrder": 9,
-            "order": 281
+            "order": 289
           },
           {
             "id": "4a-8-1-10",
@@ -3325,7 +3413,18 @@ const textbook4A = [
             "text": 1,
             "page": 84,
             "lessonOrder": 10,
-            "order": 282
+            "order": 290
+          },
+          {
+            "id": "4a-8-1-proper-1",
+            "hanzi": "长城",
+            "pinyin": "Chángchéng",
+            "translation": "Великая Китайская стена",
+            "lesson": 8,
+            "text": 1,
+            "page": 84,
+            "proper": true,
+            "order": 291
           }
         ]
       },
@@ -3342,7 +3441,7 @@ const textbook4A = [
             "text": 2,
             "page": 86,
             "lessonOrder": 11,
-            "order": 283
+            "order": 292
           },
           {
             "id": "4a-8-2-2",
@@ -3353,7 +3452,7 @@ const textbook4A = [
             "text": 2,
             "page": 86,
             "lessonOrder": 12,
-            "order": 284
+            "order": 293
           },
           {
             "id": "4a-8-2-3",
@@ -3364,7 +3463,7 @@ const textbook4A = [
             "text": 2,
             "page": 86,
             "lessonOrder": 13,
-            "order": 285
+            "order": 294
           },
           {
             "id": "4a-8-2-4",
@@ -3375,7 +3474,7 @@ const textbook4A = [
             "text": 2,
             "page": 86,
             "lessonOrder": 14,
-            "order": 286
+            "order": 295
           },
           {
             "id": "4a-8-2-5",
@@ -3386,7 +3485,7 @@ const textbook4A = [
             "text": 2,
             "page": 86,
             "lessonOrder": 15,
-            "order": 287
+            "order": 296
           },
           {
             "id": "4a-8-2-6",
@@ -3397,7 +3496,7 @@ const textbook4A = [
             "text": 2,
             "page": 86,
             "lessonOrder": 16,
-            "order": 288
+            "order": 297
           },
           {
             "id": "4a-8-2-7",
@@ -3408,7 +3507,7 @@ const textbook4A = [
             "text": 2,
             "page": 86,
             "lessonOrder": 17,
-            "order": 289
+            "order": 298
           },
           {
             "id": "4a-8-2-8",
@@ -3419,7 +3518,7 @@ const textbook4A = [
             "text": 2,
             "page": 86,
             "lessonOrder": 18,
-            "order": 290
+            "order": 299
           },
           {
             "id": "4a-8-2-9",
@@ -3430,7 +3529,7 @@ const textbook4A = [
             "text": 2,
             "page": 86,
             "lessonOrder": 19,
-            "order": 291
+            "order": 300
           }
         ]
       },
@@ -3447,7 +3546,7 @@ const textbook4A = [
             "text": 3,
             "page": 88,
             "lessonOrder": 20,
-            "order": 292
+            "order": 301
           },
           {
             "id": "4a-8-3-2",
@@ -3458,7 +3557,7 @@ const textbook4A = [
             "text": 3,
             "page": 88,
             "lessonOrder": 21,
-            "order": 293
+            "order": 302
           },
           {
             "id": "4a-8-3-3",
@@ -3469,7 +3568,7 @@ const textbook4A = [
             "text": 3,
             "page": 88,
             "lessonOrder": 22,
-            "order": 294
+            "order": 303
           },
           {
             "id": "4a-8-3-4",
@@ -3480,7 +3579,7 @@ const textbook4A = [
             "text": 3,
             "page": 88,
             "lessonOrder": 23,
-            "order": 295
+            "order": 304
           },
           {
             "id": "4a-8-3-5",
@@ -3491,7 +3590,7 @@ const textbook4A = [
             "text": 3,
             "page": 88,
             "lessonOrder": 24,
-            "order": 296
+            "order": 305
           },
           {
             "id": "4a-8-3-6",
@@ -3502,7 +3601,7 @@ const textbook4A = [
             "text": 3,
             "page": 88,
             "lessonOrder": 25,
-            "order": 297
+            "order": 306
           },
           {
             "id": "4a-8-3-7",
@@ -3513,7 +3612,7 @@ const textbook4A = [
             "text": 3,
             "page": 88,
             "lessonOrder": 26,
-            "order": 298
+            "order": 307
           },
           {
             "id": "4a-8-3-8",
@@ -3524,7 +3623,7 @@ const textbook4A = [
             "text": 3,
             "page": 88,
             "lessonOrder": 27,
-            "order": 299
+            "order": 308
           },
           {
             "id": "4a-8-3-9",
@@ -3535,7 +3634,7 @@ const textbook4A = [
             "text": 3,
             "page": 88,
             "lessonOrder": 28,
-            "order": 300
+            "order": 309
           }
         ]
       },
@@ -3552,7 +3651,7 @@ const textbook4A = [
             "text": 4,
             "page": 90,
             "lessonOrder": 29,
-            "order": 301
+            "order": 310
           },
           {
             "id": "4a-8-4-2",
@@ -3563,7 +3662,7 @@ const textbook4A = [
             "text": 4,
             "page": 90,
             "lessonOrder": 30,
-            "order": 302
+            "order": 311
           },
           {
             "id": "4a-8-4-3",
@@ -3574,7 +3673,7 @@ const textbook4A = [
             "text": 4,
             "page": 90,
             "lessonOrder": 31,
-            "order": 303
+            "order": 312
           },
           {
             "id": "4a-8-4-4",
@@ -3585,7 +3684,7 @@ const textbook4A = [
             "text": 4,
             "page": 90,
             "lessonOrder": 32,
-            "order": 304
+            "order": 313
           },
           {
             "id": "4a-8-4-5",
@@ -3596,7 +3695,7 @@ const textbook4A = [
             "text": 4,
             "page": 90,
             "lessonOrder": 33,
-            "order": 305
+            "order": 314
           },
           {
             "id": "4a-8-4-6",
@@ -3607,7 +3706,7 @@ const textbook4A = [
             "text": 4,
             "page": 90,
             "lessonOrder": 34,
-            "order": 306
+            "order": 315
           },
           {
             "id": "4a-8-4-7",
@@ -3618,7 +3717,7 @@ const textbook4A = [
             "text": 4,
             "page": 90,
             "lessonOrder": 35,
-            "order": 307
+            "order": 316
           },
           {
             "id": "4a-8-4-8",
@@ -3629,7 +3728,7 @@ const textbook4A = [
             "text": 4,
             "page": 90,
             "lessonOrder": 36,
-            "order": 308
+            "order": 317
           },
           {
             "id": "4a-8-4-9",
@@ -3640,7 +3739,7 @@ const textbook4A = [
             "text": 4,
             "page": 90,
             "lessonOrder": 37,
-            "order": 309
+            "order": 318
           },
           {
             "id": "4a-8-4-10",
@@ -3651,7 +3750,18 @@ const textbook4A = [
             "text": 4,
             "page": 90,
             "lessonOrder": 38,
-            "order": 310
+            "order": 319
+          },
+          {
+            "id": "4a-8-4-proper-1",
+            "hanzi": "故宫",
+            "pinyin": "Gùgōng",
+            "translation": "Запретный город; дворцовый музей",
+            "lesson": 8,
+            "text": 4,
+            "page": 90,
+            "proper": true,
+            "order": 320
           }
         ]
       }
@@ -3675,7 +3785,7 @@ const textbook4A = [
             "text": 1,
             "page": 96,
             "lessonOrder": 1,
-            "order": 311
+            "order": 321
           },
           {
             "id": "4a-9-1-2",
@@ -3686,7 +3796,7 @@ const textbook4A = [
             "text": 1,
             "page": 96,
             "lessonOrder": 2,
-            "order": 312
+            "order": 322
           },
           {
             "id": "4a-9-1-3",
@@ -3697,7 +3807,7 @@ const textbook4A = [
             "text": 1,
             "page": 96,
             "lessonOrder": 3,
-            "order": 313
+            "order": 323
           },
           {
             "id": "4a-9-1-4",
@@ -3708,7 +3818,7 @@ const textbook4A = [
             "text": 1,
             "page": 96,
             "lessonOrder": 4,
-            "order": 314
+            "order": 324
           },
           {
             "id": "4a-9-1-5",
@@ -3719,7 +3829,7 @@ const textbook4A = [
             "text": 1,
             "page": 96,
             "lessonOrder": 5,
-            "order": 315
+            "order": 325
           },
           {
             "id": "4a-9-1-6",
@@ -3730,7 +3840,7 @@ const textbook4A = [
             "text": 1,
             "page": 96,
             "lessonOrder": 6,
-            "order": 316
+            "order": 326
           },
           {
             "id": "4a-9-1-7",
@@ -3741,7 +3851,7 @@ const textbook4A = [
             "text": 1,
             "page": 96,
             "lessonOrder": 7,
-            "order": 317
+            "order": 327
           },
           {
             "id": "4a-9-1-8",
@@ -3752,7 +3862,7 @@ const textbook4A = [
             "text": 1,
             "page": 96,
             "lessonOrder": 8,
-            "order": 318
+            "order": 328
           },
           {
             "id": "4a-9-1-9",
@@ -3763,7 +3873,7 @@ const textbook4A = [
             "text": 1,
             "page": 96,
             "lessonOrder": 9,
-            "order": 319
+            "order": 329
           },
           {
             "id": "4a-9-1-10",
@@ -3774,7 +3884,7 @@ const textbook4A = [
             "text": 1,
             "page": 96,
             "lessonOrder": 10,
-            "order": 320
+            "order": 330
           }
         ]
       },
@@ -3791,7 +3901,7 @@ const textbook4A = [
             "text": 2,
             "page": 98,
             "lessonOrder": 11,
-            "order": 321
+            "order": 331
           },
           {
             "id": "4a-9-2-2",
@@ -3802,7 +3912,7 @@ const textbook4A = [
             "text": 2,
             "page": 98,
             "lessonOrder": 12,
-            "order": 322
+            "order": 332
           },
           {
             "id": "4a-9-2-3",
@@ -3813,7 +3923,7 @@ const textbook4A = [
             "text": 2,
             "page": 98,
             "lessonOrder": 13,
-            "order": 323
+            "order": 333
           },
           {
             "id": "4a-9-2-4",
@@ -3824,7 +3934,7 @@ const textbook4A = [
             "text": 2,
             "page": 98,
             "lessonOrder": 14,
-            "order": 324
+            "order": 334
           },
           {
             "id": "4a-9-2-5",
@@ -3835,7 +3945,7 @@ const textbook4A = [
             "text": 2,
             "page": 98,
             "lessonOrder": 15,
-            "order": 325
+            "order": 335
           },
           {
             "id": "4a-9-2-6",
@@ -3846,7 +3956,7 @@ const textbook4A = [
             "text": 2,
             "page": 98,
             "lessonOrder": 16,
-            "order": 326
+            "order": 336
           },
           {
             "id": "4a-9-2-7",
@@ -3857,7 +3967,7 @@ const textbook4A = [
             "text": 2,
             "page": 98,
             "lessonOrder": 17,
-            "order": 327
+            "order": 337
           },
           {
             "id": "4a-9-2-8",
@@ -3868,7 +3978,7 @@ const textbook4A = [
             "text": 2,
             "page": 98,
             "lessonOrder": 18,
-            "order": 328
+            "order": 338
           }
         ]
       },
@@ -3885,7 +3995,7 @@ const textbook4A = [
             "text": 3,
             "page": 100,
             "lessonOrder": 19,
-            "order": 329
+            "order": 339
           },
           {
             "id": "4a-9-3-2",
@@ -3896,7 +4006,7 @@ const textbook4A = [
             "text": 3,
             "page": 100,
             "lessonOrder": 20,
-            "order": 330
+            "order": 340
           },
           {
             "id": "4a-9-3-3",
@@ -3907,7 +4017,7 @@ const textbook4A = [
             "text": 3,
             "page": 100,
             "lessonOrder": 21,
-            "order": 331
+            "order": 341
           },
           {
             "id": "4a-9-3-4",
@@ -3918,7 +4028,7 @@ const textbook4A = [
             "text": 3,
             "page": 100,
             "lessonOrder": 22,
-            "order": 332
+            "order": 342
           },
           {
             "id": "4a-9-3-5",
@@ -3929,7 +4039,7 @@ const textbook4A = [
             "text": 3,
             "page": 100,
             "lessonOrder": 23,
-            "order": 333
+            "order": 343
           },
           {
             "id": "4a-9-3-6",
@@ -3940,7 +4050,7 @@ const textbook4A = [
             "text": 3,
             "page": 100,
             "lessonOrder": 24,
-            "order": 334
+            "order": 344
           },
           {
             "id": "4a-9-3-7",
@@ -3951,7 +4061,7 @@ const textbook4A = [
             "text": 3,
             "page": 100,
             "lessonOrder": 25,
-            "order": 335
+            "order": 345
           },
           {
             "id": "4a-9-3-8",
@@ -3962,7 +4072,7 @@ const textbook4A = [
             "text": 3,
             "page": 100,
             "lessonOrder": 26,
-            "order": 336
+            "order": 346
           },
           {
             "id": "4a-9-3-9",
@@ -3973,7 +4083,7 @@ const textbook4A = [
             "text": 3,
             "page": 100,
             "lessonOrder": 27,
-            "order": 337
+            "order": 347
           },
           {
             "id": "4a-9-3-10",
@@ -3984,7 +4094,7 @@ const textbook4A = [
             "text": 3,
             "page": 100,
             "lessonOrder": 28,
-            "order": 338
+            "order": 348
           },
           {
             "id": "4a-9-3-11",
@@ -3995,7 +4105,7 @@ const textbook4A = [
             "text": 3,
             "page": 100,
             "lessonOrder": 29,
-            "order": 339
+            "order": 349
           },
           {
             "id": "4a-9-3-12",
@@ -4006,7 +4116,7 @@ const textbook4A = [
             "text": 3,
             "page": 100,
             "lessonOrder": 30,
-            "order": 340
+            "order": 350
           }
         ]
       },
@@ -4023,7 +4133,7 @@ const textbook4A = [
             "text": 4,
             "page": 102,
             "lessonOrder": 31,
-            "order": 341
+            "order": 351
           },
           {
             "id": "4a-9-4-2",
@@ -4034,7 +4144,7 @@ const textbook4A = [
             "text": 4,
             "page": 102,
             "lessonOrder": 32,
-            "order": 342
+            "order": 352
           },
           {
             "id": "4a-9-4-3",
@@ -4045,7 +4155,7 @@ const textbook4A = [
             "text": 4,
             "page": 102,
             "lessonOrder": 33,
-            "order": 343
+            "order": 353
           },
           {
             "id": "4a-9-4-4",
@@ -4056,7 +4166,7 @@ const textbook4A = [
             "text": 4,
             "page": 102,
             "lessonOrder": 34,
-            "order": 344
+            "order": 354
           },
           {
             "id": "4a-9-4-5",
@@ -4067,7 +4177,7 @@ const textbook4A = [
             "text": 4,
             "page": 102,
             "lessonOrder": 35,
-            "order": 345
+            "order": 355
           },
           {
             "id": "4a-9-4-6",
@@ -4078,7 +4188,7 @@ const textbook4A = [
             "text": 4,
             "page": 102,
             "lessonOrder": 36,
-            "order": 346
+            "order": 356
           },
           {
             "id": "4a-9-4-7",
@@ -4089,7 +4199,7 @@ const textbook4A = [
             "text": 4,
             "page": 102,
             "lessonOrder": 37,
-            "order": 347
+            "order": 357
           },
           {
             "id": "4a-9-4-8",
@@ -4100,7 +4210,7 @@ const textbook4A = [
             "text": 4,
             "page": 102,
             "lessonOrder": 38,
-            "order": 348
+            "order": 358
           },
           {
             "id": "4a-9-4-9",
@@ -4111,7 +4221,7 @@ const textbook4A = [
             "text": 4,
             "page": 102,
             "lessonOrder": 39,
-            "order": 349
+            "order": 359
           },
           {
             "id": "4a-9-4-10",
@@ -4122,7 +4232,7 @@ const textbook4A = [
             "text": 4,
             "page": 102,
             "lessonOrder": 40,
-            "order": 350
+            "order": 360
           }
         ]
       }
@@ -4146,7 +4256,7 @@ const textbook4A = [
             "text": 1,
             "page": 108,
             "lessonOrder": 1,
-            "order": 351
+            "order": 361
           },
           {
             "id": "4a-10-1-2",
@@ -4157,7 +4267,7 @@ const textbook4A = [
             "text": 1,
             "page": 108,
             "lessonOrder": 2,
-            "order": 352
+            "order": 362
           },
           {
             "id": "4a-10-1-3",
@@ -4168,7 +4278,7 @@ const textbook4A = [
             "text": 1,
             "page": 108,
             "lessonOrder": 3,
-            "order": 353
+            "order": 363
           },
           {
             "id": "4a-10-1-4",
@@ -4179,7 +4289,7 @@ const textbook4A = [
             "text": 1,
             "page": 108,
             "lessonOrder": 4,
-            "order": 354
+            "order": 364
           },
           {
             "id": "4a-10-1-5",
@@ -4190,7 +4300,7 @@ const textbook4A = [
             "text": 1,
             "page": 108,
             "lessonOrder": 5,
-            "order": 355
+            "order": 365
           },
           {
             "id": "4a-10-1-6",
@@ -4201,7 +4311,7 @@ const textbook4A = [
             "text": 1,
             "page": 108,
             "lessonOrder": 6,
-            "order": 356
+            "order": 366
           },
           {
             "id": "4a-10-1-7",
@@ -4212,7 +4322,7 @@ const textbook4A = [
             "text": 1,
             "page": 108,
             "lessonOrder": 7,
-            "order": 357
+            "order": 367
           },
           {
             "id": "4a-10-1-8",
@@ -4223,7 +4333,7 @@ const textbook4A = [
             "text": 1,
             "page": 108,
             "lessonOrder": 8,
-            "order": 358
+            "order": 368
           },
           {
             "id": "4a-10-1-9",
@@ -4234,7 +4344,7 @@ const textbook4A = [
             "text": 1,
             "page": 108,
             "lessonOrder": 9,
-            "order": 359
+            "order": 369
           },
           {
             "id": "4a-10-1-10",
@@ -4245,7 +4355,29 @@ const textbook4A = [
             "text": 1,
             "page": 108,
             "lessonOrder": 10,
-            "order": 360
+            "order": 370
+          },
+          {
+            "id": "4a-10-1-proper-1",
+            "hanzi": "广州",
+            "pinyin": "Guǎngzhōu",
+            "translation": "Гуанчжоу",
+            "lesson": 10,
+            "text": 1,
+            "page": 109,
+            "proper": true,
+            "order": 371
+          },
+          {
+            "id": "4a-10-1-proper-2",
+            "hanzi": "哈尔滨",
+            "pinyin": "Hā'ěrbīn",
+            "translation": "Харбин",
+            "lesson": 10,
+            "text": 1,
+            "page": 109,
+            "proper": true,
+            "order": 372
           }
         ]
       },
@@ -4262,7 +4394,7 @@ const textbook4A = [
             "text": 2,
             "page": 111,
             "lessonOrder": 11,
-            "order": 361
+            "order": 373
           },
           {
             "id": "4a-10-2-2",
@@ -4273,7 +4405,7 @@ const textbook4A = [
             "text": 2,
             "page": 111,
             "lessonOrder": 12,
-            "order": 362
+            "order": 374
           },
           {
             "id": "4a-10-2-3",
@@ -4284,7 +4416,7 @@ const textbook4A = [
             "text": 2,
             "page": 111,
             "lessonOrder": 13,
-            "order": 363
+            "order": 375
           },
           {
             "id": "4a-10-2-4",
@@ -4295,7 +4427,7 @@ const textbook4A = [
             "text": 2,
             "page": 111,
             "lessonOrder": 14,
-            "order": 364
+            "order": 376
           },
           {
             "id": "4a-10-2-5",
@@ -4306,7 +4438,7 @@ const textbook4A = [
             "text": 2,
             "page": 111,
             "lessonOrder": 15,
-            "order": 365
+            "order": 377
           },
           {
             "id": "4a-10-2-6",
@@ -4317,7 +4449,7 @@ const textbook4A = [
             "text": 2,
             "page": 111,
             "lessonOrder": 16,
-            "order": 366
+            "order": 378
           },
           {
             "id": "4a-10-2-7",
@@ -4328,7 +4460,7 @@ const textbook4A = [
             "text": 2,
             "page": 111,
             "lessonOrder": 17,
-            "order": 367
+            "order": 379
           },
           {
             "id": "4a-10-2-8",
@@ -4339,7 +4471,7 @@ const textbook4A = [
             "text": 2,
             "page": 111,
             "lessonOrder": 18,
-            "order": 368
+            "order": 380
           }
         ]
       },
@@ -4356,7 +4488,7 @@ const textbook4A = [
             "text": 3,
             "page": 113,
             "lessonOrder": 19,
-            "order": 369
+            "order": 381
           },
           {
             "id": "4a-10-3-2",
@@ -4367,7 +4499,7 @@ const textbook4A = [
             "text": 3,
             "page": 113,
             "lessonOrder": 20,
-            "order": 370
+            "order": 382
           },
           {
             "id": "4a-10-3-3",
@@ -4378,7 +4510,7 @@ const textbook4A = [
             "text": 3,
             "page": 113,
             "lessonOrder": 21,
-            "order": 371
+            "order": 383
           },
           {
             "id": "4a-10-3-4",
@@ -4389,7 +4521,7 @@ const textbook4A = [
             "text": 3,
             "page": 113,
             "lessonOrder": 22,
-            "order": 372
+            "order": 384
           },
           {
             "id": "4a-10-3-5",
@@ -4400,7 +4532,7 @@ const textbook4A = [
             "text": 3,
             "page": 113,
             "lessonOrder": 23,
-            "order": 373
+            "order": 385
           },
           {
             "id": "4a-10-3-6",
@@ -4411,7 +4543,7 @@ const textbook4A = [
             "text": 3,
             "page": 113,
             "lessonOrder": 24,
-            "order": 374
+            "order": 386
           },
           {
             "id": "4a-10-3-7",
@@ -4422,7 +4554,7 @@ const textbook4A = [
             "text": 3,
             "page": 113,
             "lessonOrder": 25,
-            "order": 375
+            "order": 387
           },
           {
             "id": "4a-10-3-8",
@@ -4433,7 +4565,7 @@ const textbook4A = [
             "text": 3,
             "page": 113,
             "lessonOrder": 26,
-            "order": 376
+            "order": 388
           },
           {
             "id": "4a-10-3-9",
@@ -4444,7 +4576,7 @@ const textbook4A = [
             "text": 3,
             "page": 113,
             "lessonOrder": 27,
-            "order": 377
+            "order": 389
           },
           {
             "id": "4a-10-3-10",
@@ -4455,7 +4587,7 @@ const textbook4A = [
             "text": 3,
             "page": 113,
             "lessonOrder": 28,
-            "order": 378
+            "order": 390
           }
         ]
       },
@@ -4472,7 +4604,7 @@ const textbook4A = [
             "text": 4,
             "page": 115,
             "lessonOrder": 29,
-            "order": 379
+            "order": 391
           },
           {
             "id": "4a-10-4-2",
@@ -4483,7 +4615,7 @@ const textbook4A = [
             "text": 4,
             "page": 115,
             "lessonOrder": 30,
-            "order": 380
+            "order": 392
           },
           {
             "id": "4a-10-4-3",
@@ -4494,7 +4626,7 @@ const textbook4A = [
             "text": 4,
             "page": 115,
             "lessonOrder": 31,
-            "order": 381
+            "order": 393
           },
           {
             "id": "4a-10-4-4",
@@ -4505,7 +4637,7 @@ const textbook4A = [
             "text": 4,
             "page": 115,
             "lessonOrder": 32,
-            "order": 382
+            "order": 394
           },
           {
             "id": "4a-10-4-5",
@@ -4516,7 +4648,7 @@ const textbook4A = [
             "text": 4,
             "page": 115,
             "lessonOrder": 33,
-            "order": 383
+            "order": 395
           },
           {
             "id": "4a-10-4-6",
@@ -4527,7 +4659,7 @@ const textbook4A = [
             "text": 4,
             "page": 115,
             "lessonOrder": 34,
-            "order": 384
+            "order": 396
           },
           {
             "id": "4a-10-4-7",
@@ -4538,7 +4670,7 @@ const textbook4A = [
             "text": 4,
             "page": 115,
             "lessonOrder": 35,
-            "order": 385
+            "order": 397
           },
           {
             "id": "4a-10-4-8",
@@ -4549,7 +4681,7 @@ const textbook4A = [
             "text": 4,
             "page": 115,
             "lessonOrder": 36,
-            "order": 386
+            "order": 398
           },
           {
             "id": "4a-10-4-9",
@@ -4560,7 +4692,7 @@ const textbook4A = [
             "text": 4,
             "page": 115,
             "lessonOrder": 37,
-            "order": 387
+            "order": 399
           },
           {
             "id": "4a-10-4-10",
@@ -4571,7 +4703,7 @@ const textbook4A = [
             "text": 4,
             "page": 115,
             "lessonOrder": 38,
-            "order": 388
+            "order": 400
           },
           {
             "id": "4a-10-4-11",
@@ -4582,7 +4714,7 @@ const textbook4A = [
             "text": 4,
             "page": 115,
             "lessonOrder": 39,
-            "order": 389
+            "order": 401
           },
           {
             "id": "4a-10-4-12",
@@ -4593,7 +4725,7 @@ const textbook4A = [
             "text": 4,
             "page": 115,
             "lessonOrder": 40,
-            "order": 390
+            "order": 402
           },
           {
             "id": "4a-10-4-13",
@@ -4604,7 +4736,7 @@ const textbook4A = [
             "text": 4,
             "page": 115,
             "lessonOrder": 41,
-            "order": 391
+            "order": 403
           }
         ]
       }
