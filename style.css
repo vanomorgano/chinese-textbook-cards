@@ -149,8 +149,9 @@ button { -webkit-tap-highlight-color: transparent; }
 .search-field > span { font-size: 22px; line-height: 1; }
 .search-field input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font-size: 12px; }
 .search-field input::placeholder { color: #a3aaa0; }
-.flashcard { min-height: 375px; height: min(460px, 57vh); display: flex; flex-direction: column; position: relative; overflow: hidden; margin-top: 13px; padding: 18px 20px 20px; border: 1px solid #dfe7dc; border-radius: 27px; background: #fffefa; box-shadow: var(--shadow); cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; transition: transform .16s ease, box-shadow .16s ease; }
+.flashcard { min-height: 375px; height: min(460px, 57vh); display: flex; flex-direction: column; position: relative; overflow: hidden; margin-top: 13px; padding: 18px 20px 20px; border: 1px solid #dfe7dc; border-radius: 27px; background: #fffefa; box-shadow: var(--shadow); cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; transition: transform .22s cubic-bezier(.2,.8,.2,1), opacity .22s ease, box-shadow .16s ease; }
 .flashcard.dragging { cursor: grabbing; transition: none; }
+.flashcard.swipe-exit-right, .flashcard.swipe-exit-left { box-shadow: 0 12px 30px rgba(34, 52, 39, .03); }
 .flashcard::before { content: ''; width: 230px; height: 230px; position: absolute; top: -120px; right: -75px; border: 1px solid #dfe8d8; border-radius: 50%; box-shadow: 0 0 0 26px #e8efe2, 0 0 0 52px #f0f3eb; opacity: .62; pointer-events: none; }
 .swipe-stamp { position: absolute; z-index: 3; top: 72px; padding: 8px 11px; border: 2px solid currentColor; border-radius: 10px; font-size: 13px; font-weight: 800; letter-spacing: .06em; opacity: 0; pointer-events: none; transition: opacity .12s ease; }
 .know-stamp { right: 20px; transform: rotate(8deg); color: #63854e; }
@@ -265,6 +266,33 @@ button { -webkit-tap-highlight-color: transparent; }
 .goal-option strong { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 10px; background: #e8efdf; color: #5f7a4c; }
 .goal-option span { color: var(--muted); font-size: 10px; }
 body.modal-open { overflow: hidden; }
+
+html.study-lock, body.study-lock { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body.study-lock .app-shell { height: 100vh; height: 100dvh; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding-bottom: calc(66px + env(safe-area-inset-bottom)); }
+body.study-lock main { flex: 1; min-height: 0; }
+body.study-lock #deck { height: 100%; min-height: 0; }
+body.study-lock #deck > #backHome, body.study-lock #deck > .deck-heading { display: none; }
+body.study-lock #studyPanel { height: 100%; min-height: 0; display: flex; flex-direction: column; }
+body.study-lock #studyPanel > .back-link { flex: none; min-height: 34px; }
+body.study-lock .study-heading { flex: none; padding: 5px 0 8px; }
+body.study-lock .study-heading h2 { font-size: 20px; }
+body.study-lock .study-progress-track { flex: none; margin-bottom: 10px; }
+body.study-lock .search-field { flex: none; height: 39px; }
+body.study-lock .flashcard { flex: 1 1 0; min-height: 0; height: auto; margin-top: 9px; padding: 13px 17px 15px; }
+body.study-lock .hanzi { font-size: clamp(58px, 17vw, 96px); }
+body.study-lock .answer-prompt { flex: none; margin: 8px 0 2px; }
+body.study-lock .card-actions { flex: none; margin-top: 4px; }
+body.study-lock .action { min-height: 52px; }
+
+@media (max-height: 700px) {
+  body.study-lock .topbar { height: 50px; }
+  body.study-lock .study-heading { padding-top: 1px; padding-bottom: 5px; }
+  body.study-lock .study-heading h2 { font-size: 18px; }
+  body.study-lock .study-progress-track { margin-bottom: 7px; }
+  body.study-lock .flashcard { margin-top: 6px; }
+  body.study-lock .card-actions { gap: 7px; }
+  body.study-lock .action { min-height: 46px; padding-block: 6px; }
+}
 
 .book-card:focus-visible, .lesson-card:focus-visible, .action:focus-visible, .nav-item:focus-visible, .tool-button:focus-visible, .flashcard:focus-visible, button:focus-visible { outline: 3px solid #a2c986; outline-offset: 3px; }
 

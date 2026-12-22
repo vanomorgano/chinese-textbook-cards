@@ -54,6 +54,7 @@ let sessionStartWords = [];
 let index = 0;
 let revealed = false;
 let cardGesture = null;
+let cardExitAnimating = false;
 let ignoreCardClickUntil = 0;
 let repeatCounts = new Map();
 let sessionStats = { remembered: 0, again: 0 };
@@ -109,12 +110,16 @@ function save() {
 }
 
 function show(view) {
+  const studyOpen = view === 'deck' && !$('studyPanel').hidden;
+  if (studyOpen) window.scrollTo(0, 0);
+  document.documentElement.classList.toggle('study-lock', studyOpen);
+  document.body.classList.toggle('study-lock', studyOpen);
   document.querySelectorAll('.view').forEach(element => element.classList.toggle('active', element.id === view));
   $('navHome').classList.toggle('selected', view === 'home' || (view === 'deck' && mode !== 'review'));
   $('navReview').classList.toggle('selected', view === 'deck' && mode === 'review');
   $('navGrammar').classList.toggle('selected', view === 'grammar');
   $('navProgress').classList.toggle('selected', view === 'progress');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (!studyOpen) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function renderBooks() {
@@ -330,12 +335,13 @@ function flip() {
 function clearCardGesture() {
   const card = $('flashcard');
   card.style.transform = '';
-  card.classList.remove('dragging', 'swipe-right', 'swipe-left');
+  card.style.opacity = '';
+  card.classList.remove('dragging', 'swipe-right', 'swipe-left', 'swipe-exit-right', 'swipe-exit-left');
   cardGesture = null;
 }
 
 function beginCardGesture(event) {
-  if (!queue[index] || event.isPrimary === false || (event.pointerType === 'mouse' && event.button !== 0)) return;
+  if (cardExitAnimating || !queue[index] || event.isPrimary === false || (event.pointerType === 'mouse' && event.button !== 0)) return;
   if (event.target.closest?.('button')) return;
   cardGesture = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, axis: null };
   $('flashcard').setPointerCapture(event.pointerId);
@@ -346,17 +352,23 @@ function moveCardGesture(event) {
   const dx = event.clientX - cardGesture.x;
   const dy = event.clientY - cardGesture.y;
   if (!cardGesture.axis) {
-    if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
-    cardGesture.axis = Math.abs(dx) > Math.abs(dy) ? 'horizontal' : 'vertical';
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 6) return;
+    if (Math.abs(dx) < Math.abs(dy) * .45) {
+      cardGesture.axis = 'vertical';
+      return;
+    }
+    cardGesture.axis = 'horizontal';
   }
+  if (cardGesture.axis === 'vertical' && Math.abs(dx) >= 16 && Math.abs(dx) > Math.abs(dy) * .8) cardGesture.axis = 'horizontal';
   if (cardGesture.axis !== 'horizontal') return;
   if (event.cancelable) event.preventDefault();
   const card = $('flashcard');
   card.classList.add('dragging');
   card.classList.toggle('swipe-right', dx > 0);
   card.classList.toggle('swipe-left', dx < 0);
-  const tilt = Math.max(-9, Math.min(9, dx / 24));
-  card.style.transform = `translateX(${dx}px) rotate(${tilt}deg)`;
+  const tilt = Math.max(-12, Math.min(12, dx / 18));
+  const scale = 1 - Math.min(Math.abs(dx) / 180, 1) * .045;
+  card.style.transform = `translateX(${dx}px) rotate(${tilt}deg) scale(${scale})`;
 }
 
 function endCardGesture(event) {
@@ -364,10 +376,26 @@ function endCardGesture(event) {
   const dx = event.clientX - cardGesture.x;
   const dy = event.clientY - cardGesture.y;
   const horizontal = cardGesture.axis === 'horizontal' && Math.abs(dx) > Math.abs(dy) * 1.2;
-  const answered = horizontal && Math.abs(dx) >= 72;
-  if (horizontal && Math.abs(dx) >= 12) ignoreCardClickUntil = Date.now() + 450;
+  const answered = horizontal && Math.abs(dx) >= 48;
+  if (horizontal && Math.abs(dx) >= 8) ignoreCardClickUntil = Date.now() + 450;
+  if (answered) {
+    const direction = dx > 0 ? 'right' : 'left';
+    const kind = direction === 'right' ? 'remember' : 'again';
+    const card = $('flashcard');
+    cardGesture = null;
+    cardExitAnimating = true;
+    card.classList.remove('dragging', direction === 'right' ? 'swipe-left' : 'swipe-right');
+    card.classList.add(`swipe-exit-${direction}`);
+    const tilt = direction === 'right' ? 13 : -13;
+    card.style.transform = `translateX(${direction === 'right' ? '115vw' : '-115vw'}) rotate(${tilt}deg) scale(.82)`;
+    card.style.opacity = '.12';
+    window.setTimeout(() => {
+      cardExitAnimating = false;
+      answer(kind);
+    }, 220);
+    return;
+  }
   clearCardGesture();
-  if (answered) answer(dx > 0 ? 'remember' : 'again');
 }
 
 function noteNewWord(word) {
@@ -379,6 +407,7 @@ function noteNewWord(word) {
   if (!state.dailyWords.includes(word.id)) state.dailyWords.push(word.id);
 }
 function answer(kind) {
+  if (cardExitAnimating) return;
   const word = queue[index];
   if (!word) return;
   noteNewWord(word);
