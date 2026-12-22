@@ -1,6 +1,10 @@
-const lessons = textbook4A;
-const allWords = lessons.flatMap(lesson => lesson.sections.flatMap(section => section.words));
-const validIds = new Set(allWords.map(word => word.id));
+const books = [
+  { id: '3', lessons: textbook3, title: '新 HSK 教程 3', subtitle: 'New HSK Course 3', label: 'NEW HSK COURSE 3' },
+  { id: '4a', lessons: textbook4A, title: '新 HSK 教程 4 上', subtitle: 'New HSK Course 4A · первая часть', label: 'NEW HSK COURSE 4A' }
+];
+const allBookWords = books.flatMap(book => book.lessons.flatMap(lesson => lesson.sections.flatMap(section => section.words)));
+const validIds = new Set(allBookWords.map(word => word.id));
+const bookByWordId = new Map(books.flatMap(book => book.lessons.flatMap(lesson => lesson.sections.flatMap(section => section.words.map(word => [word.id, book])))));
 const $ = id => document.getElementById(id);
 const storageKey = 'zizi-progress-v2';
 let saved;
@@ -10,6 +14,9 @@ const state = {
   review: [...new Set((saved.review || []).filter(id => validIds.has(id)))]
 };
 let selectedLesson = null;
+let activeBook = books[1];
+let lessons = activeBook.lessons;
+let allWords = lessons.flatMap(lesson => lesson.sections.flatMap(section => section.words));
 let mode = 'learn';
 let queue = [];
 let index = 0;
@@ -27,7 +34,7 @@ function updateStats() {
   $('knownCount').textContent = state.known.length;
   $('reviewCount').textContent = state.review.length;
   $('reviewBadge').textContent = state.review.length;
-  $('totalCount').textContent = allWords.length;
+  $('totalCount').textContent = allBookWords.length;
 }
 function show(view) {
   document.querySelectorAll('.view').forEach(element => element.classList.toggle('active', element.id === view));
@@ -37,15 +44,16 @@ function show(view) {
 }
 function renderBooks() {
   $('bookList').innerHTML = `
-    <div class="book-card unavailable" aria-label="Учебник HSK 3: ожидается файл с текстом">
+    <button class="book-card" id="open3">
       <span class="book-cover orange"><span class="cover-hsk">新HSK</span><span class="cover-level">3</span><span class="cover-small">教程 · COURSE</span></span>
-      <span class="book-info"><strong>新 HSK 教程 3</strong><small>New HSK Course 3</small><span class="book-count">Ждём полный учебник для точного списка слов</span></span>
-    </div>
+      <span class="book-info"><strong>新 HSK 教程 3</strong><small>New HSK Course 3</small><span class="book-count">18 уроков · ${textbook3.flatMap(lesson => lesson.sections.flatMap(section => section.words)).length} карточек</span></span><span class="book-arrow">→</span>
+    </button>
     <button class="book-card" id="open4A">
       <span class="book-cover"><span class="cover-hsk">新HSK</span><span class="cover-level">4</span><span class="cover-small">教程 · COURSE</span></span>
-      <span class="book-info"><strong>新 HSK 教程 4 上</strong><small>New HSK Course 4A · первая часть</small><span class="book-count">10 уроков · ${allWords.length} карточки</span></span><span class="book-arrow">→</span>
+      <span class="book-info"><strong>新 HSK 教程 4 上</strong><small>New HSK Course 4A · первая часть</small><span class="book-count">10 уроков · ${textbook4A.flatMap(lesson => lesson.sections.flatMap(section => section.words)).length} карточек</span></span><span class="book-arrow">→</span>
     </button>`;
-  $('open4A').onclick = openBook;
+  $('open3').onclick = () => openBook('3');
+  $('open4A').onclick = () => openBook('4a');
 }
 function renderLessons() {
   $('lessonList').innerHTML = lessons.map(lesson => {
@@ -60,10 +68,14 @@ function renderLessons() {
     button.onclick = () => startSession(Number(button.dataset.lesson));
   });
 }
-function openBook() {
-  $('deckBookLabel').textContent = 'NEW HSK COURSE 4A';
+function openBook(bookId = activeBook.id) {
+  activeBook = books.find(book => book.id === bookId) || books[1];
+  lessons = activeBook.lessons;
+  allWords = lessons.flatMap(lesson => lesson.sections.flatMap(section => section.words));
+  selectedLesson = null;
+  $('deckBookLabel').textContent = activeBook.label;
   $('deckTitle').textContent = 'Уроки';
-  $('deckSubtitle').textContent = `${allWords.length} карточки · 10 уроков · 4 текста в каждом`;
+  $('deckSubtitle').textContent = `${allWords.length} карточек · ${lessons.length} уроков · 4 текста в каждом`;
   $('lessonOverview').hidden = false;
   $('studyPanel').hidden = true;
   renderLessons();
@@ -73,9 +85,9 @@ function startSession(lessonNumber = null, nextMode = 'learn') {
   selectedLesson = lessonNumber;
   mode = nextMode;
   const lesson = lessons.find(item => item.number === lessonNumber);
-  $('deckBookLabel').textContent = mode === 'review' ? 'ПОВТОРЕНИЕ' : 'NEW HSK COURSE 4A';
+  $('deckBookLabel').textContent = mode === 'review' ? 'ПОВТОРЕНИЕ' : activeBook.label;
   $('deckTitle').textContent = mode === 'review' ? 'Повторение' : lesson ? `Урок ${lesson.number}` : 'Все слова';
-  $('deckSubtitle').textContent = mode === 'review' ? 'Слова, которые ты отметил для повторения' : lesson ? `${lesson.title} · ${lesson.russian}` : 'Слова всех десяти уроков по порядку';
+  $('deckSubtitle').textContent = mode === 'review' ? 'Слова, которые ты отметил для повторения' : lesson ? `${lesson.title} · ${lesson.russian}` : `Слова всех ${lessons.length} уроков по порядку`;
   $('lessonOverview').hidden = true;
   $('studyPanel').hidden = false;
   $('textFilter').innerHTML = '<option value="0">Все тексты</option>' + [1,2,3,4].map(number => `<option value="${number}">Текст ${number}</option>`).join('');
@@ -87,7 +99,8 @@ function startSession(lessonNumber = null, nextMode = 'learn') {
 function makeQueue() {
   const text = Number($('textFilter').value);
   const query = normalize($('searchInput').value.trim());
-  queue = allWords.filter(word =>
+  const sourceWords = mode === 'review' ? allBookWords : allWords;
+  queue = sourceWords.filter(word =>
     (selectedLesson === null || word.lesson === selectedLesson) &&
     (mode !== 'review' || state.review.includes(word.id)) &&
     (!text || word.text === text) &&
@@ -125,7 +138,7 @@ function renderCard() {
   $('hanzi').textContent = word.hanzi;
   $('pinyin').textContent = word.pinyin;
   $('translation').textContent = word.translation;
-  $('example').textContent = `Источник: New HSK Course 4A, стр. ${String(word.page).padStart(3, '0')}`;
+  $('example').textContent = `Источник: ${bookByWordId.get(word.id).subtitle}, стр. ${String(word.page).padStart(3, '0')}`;
   $('cardProgress').textContent = `Карточка ${index + 1} из ${queue.length}`;
   $('cardSource').textContent = `Текст ${word.text} · стр. ${String(word.page).padStart(3, '0')}`;
 }
@@ -148,12 +161,12 @@ function answer(kind) {
   renderCard();
 }
 function progress() {
-  $('progressPanel').innerHTML = lessons.map(lesson => {
+  $('progressPanel').innerHTML = books.map(book => `<h2 class="progress-heading">${book.subtitle}</h2>` + book.lessons.map(lesson => {
     const words = lesson.sections.flatMap(section => section.words);
     const known = words.filter(word => state.known.includes(word.id)).length;
     const review = words.filter(word => state.review.includes(word.id)).length;
     return `<div class="progress-book"><strong>Урок ${lesson.number} · ${lesson.title}</strong><div class="progress-line"><span style="width:${100 * known / words.length}%"></span></div><small>Знаю ${known} из ${words.length} · повторить ${review}</small></div>`;
-  }).join('');
+  }).join('')).join('');
   show('progress');
 }
 $('flashcard').onclick = flip;
@@ -167,7 +180,7 @@ $('startAll').onclick = () => startSession();
 $('textFilter').onchange = makeQueue;
 $('searchInput').oninput = makeQueue;
 $('backHome').onclick = () => show('home');
-$('backLessons').onclick = openBook;
+$('backLessons').onclick = () => openBook(activeBook.id);
 $('progressOpen').onclick = progress;
 $('progressBack').onclick = () => show('home');
 $('navHome').onclick = () => show('home');
