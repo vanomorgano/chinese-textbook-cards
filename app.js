@@ -60,6 +60,7 @@ let writingChars = [];
 let writingIndex = 0;
 let writingWord = null;
 let writingMistakes = 0;
+let activeGrammarBook = '3';
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -334,11 +335,20 @@ function progress() {
 function renderGrammar() {
   const points = Array.isArray(grammarPoints) ? grammarPoints : [];
   const query = normalize($('grammarSearch').value.trim());
-  const filtered = points.filter(point => matchesSearch({ hanzi: point.pattern, pinyin: point.title, translation: point.explanation }, query));
-  $('grammarFilter').innerHTML = `<button class="grammar-filter-chip active" type="button">New HSK Course 4A <span>${filtered.length}</span></button>`;
+  const matching = points.filter(point => matchesSearch({ hanzi: point.pattern, pinyin: point.title, translation: point.explanation }, query));
+  const options = [
+    { id: 'all', label: 'Все учебники' },
+    { id: '3', label: 'New HSK Course 3' },
+    { id: '4a', label: 'New HSK Course 4A' }
+  ];
+  $('grammarFilter').innerHTML = options.map(option => {
+    const count = matching.filter(point => option.id === 'all' || (point.book || '4a') === option.id).length;
+    return `<button class="grammar-filter-chip ${activeGrammarBook === option.id ? 'active' : ''}" data-grammar-book="${option.id}" type="button">${option.label} <span>${count}</span></button>`;
+  }).join('');
+  const filtered = matching.filter(point => activeGrammarBook === 'all' || (point.book || '4a') === activeGrammarBook);
   $('grammarList').innerHTML = filtered.length ? filtered.map(point => `<details class="grammar-card">
     <summary><span class="grammar-index">${String(point.lesson).padStart(2, '0')}</span><span class="grammar-card-title"><strong>${escapeHtml(point.pattern)}</strong><small>Урок ${point.lesson} · ${escapeHtml(point.title)}</small></span><span class="grammar-chevron">⌄</span></summary>
-    <div class="grammar-body"><p>${escapeHtml(point.explanation)}</p>${point.example ? `<div class="grammar-example"><span>ИЗ УЧЕБНИКА</span><p lang="zh-Hans">${escapeHtml(point.example)}</p>${point.translation ? `<small>${escapeHtml(point.translation)}</small>` : ''}</div>` : ''}<span class="grammar-source">New HSK Course 4A · урок ${point.lesson} · 小语讲堂</span></div>
+    <div class="grammar-body"><p>${escapeHtml(point.explanation)}</p>${point.example ? `<div class="grammar-example"><span>ИЗ УЧЕБНИКА</span><p lang="zh-Hans">${escapeHtml(point.example)}</p>${point.translation ? `<small>${escapeHtml(point.translation)}</small>` : ''}</div>` : ''}<span class="grammar-source">${point.book === '3' ? 'New HSK Course 3' : 'New HSK Course 4A'} · урок ${point.lesson} · 小语讲堂</span></div>
   </details>`).join('') : '<div class="empty-state"><span>⌕</span><h3>Ничего не найдено</h3><p>Попробуй другое слово или перевод.</p></div>';
 }
 
@@ -474,6 +484,12 @@ $('audioBtn').onclick = speakCurrent;
 $('answerAudioBtn').onclick = speakCurrent;
 $('writeBtn').onclick = event => { event.stopPropagation(); openWriting(); };
 $('grammarSearch').oninput = renderGrammar;
+$('grammarFilter').onclick = event => {
+  const button = event.target.closest('[data-grammar-book]');
+  if (!button) return;
+  activeGrammarBook = button.dataset.grammarBook;
+  renderGrammar();
+};
 $('goalOpen').onclick = openGoal;
 $('goalClose').onclick = closeGoal;
 $('writingClose').onclick = closeWriting;
