@@ -5,7 +5,7 @@ const source = JSON.parse(fs.readFileSync(path.join(root, 'vocab3-source.json'),
 const translations = JSON.parse(fs.readFileSync(path.join(root, 'vocab3-translations.json'), 'utf8'));
 const pinyin = JSON.parse(fs.readFileSync(path.join(root, 'vocab3-pinyin.json'), 'utf8'));
 const pinyinOverrides = {
-  '还': 'huán', '银行': 'yín háng', '干': 'gān', '干净': 'gān jìng', '得': 'de',
+  '还': 'huán', '脏': 'zāng', '银行': 'yín háng', '干': 'gān', '干净': 'gān jìng', '得': 'de',
   '认得': 'rèn de', '懂得': 'dǒng de', '种': 'zhǒng', '着急': 'zháo jí', '几乎': 'jī hū',
   '假期': 'jià qī', '放假': 'fàng jià', '请假': 'qǐng jià', '了解': 'liǎo jiě',
   '地点': 'dì diǎn', '地方': 'dì fang', '地图': 'dì tú', '外地': 'wài dì', '草地': 'cǎo dì',

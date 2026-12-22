@@ -377,7 +377,7 @@ function endCardGesture(event) {
   const dy = event.clientY - cardGesture.y;
   const horizontal = cardGesture.axis === 'horizontal' && Math.abs(dx) > Math.abs(dy) * 1.2;
   const answered = horizontal && Math.abs(dx) >= 48;
-  if (horizontal && Math.abs(dx) >= 8) ignoreCardClickUntil = Date.now() + 450;
+  if (Math.max(Math.abs(dx), Math.abs(dy)) >= 8) ignoreCardClickUntil = Date.now() + 450;
   if (answered) {
     const direction = dx > 0 ? 'right' : 'left';
     const kind = direction === 'right' ? 'remember' : 'again';
@@ -611,6 +611,7 @@ $('startAll').onclick = () => startSession();
 $('startLessonCards').onclick = () => startSession(selectedLesson);
 $('searchInput').oninput = makeQueue;
 $('lessonWordSearch').oninput = renderLessonWords;
+$('homeLink').onclick = event => { event.preventDefault(); show('home'); };
 $('backHome').onclick = () => show('home');
 $('backLessonList').onclick = () => openBook(activeBook.id);
 $('backLessons').onclick = () => selectedLesson === null ? openBook(activeBook.id) : openLesson(selectedLesson);
