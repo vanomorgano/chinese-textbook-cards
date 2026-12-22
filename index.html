@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=12">
+  <link rel="stylesheet" href="style.css?v=13">
   <script defer src="vocabulary.js?v=7"></script>
   <script defer src="vocabulary3.js?v=4"></script>
-  <script defer src="app.js?v=14"></script>
+  <script defer src="app.js?v=15"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -92,8 +92,6 @@
           <label class="search-field"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Найти слово или перевод" autocomplete="off"></label>
           <article class="flashcard" id="flashcard" tabindex="0" aria-label="Карточка. Нажми, чтобы показать ответ, или свайпни вправо, если знаешь, и влево, если не знаешь">
             <div class="card-top"><span class="card-list-label" id="cardLesson"></span><button id="audioBtn" class="sound-btn" aria-label="Прослушать китайское произношение" title="Слушать">♫</button></div>
-            <span class="swipe-stamp know-stamp" id="swipeKnow" aria-hidden="true">ЗНАЮ →</span>
-            <span class="swipe-stamp again-stamp" id="swipeAgain" aria-hidden="true">← НЕ ЗНАЮ</span>
             <div class="card-stage" id="cardStage">
               <div class="card-face card-front is-visible" aria-hidden="false"><span class="hanzi" id="hanzi"></span><span class="tap-hint" id="tapHint">Нажми, чтобы открыть ответ</span></div>
               <div class="card-face card-back" id="cardBack" aria-hidden="true">

@@ -324,7 +324,7 @@ function renderCard() {
     requestAnimationFrame(() => {
       if (!$('flashcard').hidden && queue[index] === word) stage.classList.add('card-enter');
     });
-    cardStageTimer = window.setTimeout(() => stage.classList.remove('card-enter'), 240);
+    cardStageTimer = window.setTimeout(() => stage.classList.remove('card-enter'), 340);
   }
 }
 
@@ -356,7 +356,7 @@ function clearCardGesture() {
   const card = $('flashcard');
   card.style.transform = '';
   card.style.opacity = '';
-  card.classList.remove('dragging', 'swipe-right', 'swipe-left', 'swipe-exit-right', 'swipe-exit-left');
+  card.classList.remove('dragging', 'swipe-exit-right', 'swipe-exit-left');
   cardGesture = null;
 }
 
@@ -384,8 +384,6 @@ function moveCardGesture(event) {
   if (event.cancelable) event.preventDefault();
   const card = $('flashcard');
   card.classList.add('dragging');
-  card.classList.toggle('swipe-right', dx > 0);
-  card.classList.toggle('swipe-left', dx < 0);
   const tilt = Math.max(-12, Math.min(12, dx / 18));
   const scale = 1 - Math.min(Math.abs(dx) / 180, 1) * .045;
   card.style.transform = `translateX(${dx}px) rotate(${tilt}deg) scale(${scale})`;
@@ -404,11 +402,11 @@ function endCardGesture(event) {
     const card = $('flashcard');
     cardGesture = null;
     cardExitAnimating = true;
-    card.classList.remove('dragging', direction === 'right' ? 'swipe-left' : 'swipe-right');
+    card.classList.remove('dragging');
     card.classList.add(`swipe-exit-${direction}`);
-    const tilt = direction === 'right' ? 13 : -13;
-    card.style.transform = `translateX(${direction === 'right' ? '115vw' : '-115vw'}) rotate(${tilt}deg) scale(.82)`;
-    card.style.opacity = '.12';
+    const tilt = direction === 'right' ? 9 : -9;
+    card.style.transform = `translateX(${direction === 'right' ? '110vw' : '-110vw'}) rotate(${tilt}deg) scale(.94)`;
+    card.style.opacity = '0';
     window.setTimeout(() => {
       card.classList.add('swipe-reset');
       clearCardGesture();
@@ -416,7 +414,7 @@ function endCardGesture(event) {
       card.classList.remove('swipe-reset');
       cardExitAnimating = false;
       answer(kind);
-    }, 220);
+    }, 320);
     return;
   }
   clearCardGesture();
