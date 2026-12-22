@@ -324,7 +324,7 @@ function renderCard() {
     requestAnimationFrame(() => {
       if (!$('flashcard').hidden && queue[index] === word) stage.classList.add('card-enter');
     });
-    cardStageTimer = window.setTimeout(() => stage.classList.remove('card-enter'), 340);
+    cardStageTimer = window.setTimeout(() => stage.classList.remove('card-enter'), 460);
   }
 }
 
@@ -404,8 +404,8 @@ function endCardGesture(event) {
     cardExitAnimating = true;
     card.classList.remove('dragging');
     card.classList.add(`swipe-exit-${direction}`);
-    const tilt = direction === 'right' ? 9 : -9;
-    card.style.transform = `translateX(${direction === 'right' ? '110vw' : '-110vw'}) rotate(${tilt}deg) scale(.94)`;
+    const tilt = direction === 'right' ? 8 : -8;
+    card.style.transform = `translateX(${direction === 'right' ? '110vw' : '-110vw'}) rotate(${tilt}deg) scale(.84)`;
     card.style.opacity = '0';
     window.setTimeout(() => {
       card.classList.add('swipe-reset');
@@ -414,7 +414,7 @@ function endCardGesture(event) {
       card.classList.remove('swipe-reset');
       cardExitAnimating = false;
       answer(kind);
-    }, 320);
+    }, 420);
     return;
   }
   clearCardGesture();
