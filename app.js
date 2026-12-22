@@ -56,7 +56,7 @@ let revealed = false;
 let cardGesture = null;
 let cardExitAnimating = false;
 let ignoreCardClickUntil = 0;
-let cardStageTimer = 0;
+let cardEnterTimer = 0;
 let repeatCounts = new Map();
 let sessionStats = { remembered: 0, again: 0 };
 let writer = null;
@@ -277,13 +277,13 @@ function startSession(lessonNumber = null, nextMode = 'learn', startWordId = nul
 
 function renderCard() {
   clearCardGesture();
-  window.clearTimeout(cardStageTimer);
+  window.clearTimeout(cardEnterTimer);
   const word = queue[index];
   revealed = false;
   $('flashcard').hidden = !word;
   setCardFace(false);
-  const stage = $('cardStage');
-  stage.classList.remove('card-enter');
+  const card = $('flashcard');
+  card.classList.remove('card-enter');
   $('answerPrompt').hidden = !word;
   $('cardActions').hidden = !word;
   $('sessionDone').hidden = Boolean(word);
@@ -322,9 +322,9 @@ function renderCard() {
   $('rememberBtn').querySelector('small').textContent = `Снова через ${formatInterval(nextDelay)}`;
   if (word) {
     requestAnimationFrame(() => {
-      if (!$('flashcard').hidden && queue[index] === word) stage.classList.add('card-enter');
+      if (!$('flashcard').hidden && queue[index] === word) card.classList.add('card-enter');
     });
-    cardStageTimer = window.setTimeout(() => stage.classList.remove('card-enter'), 460);
+    cardEnterTimer = window.setTimeout(() => card.classList.remove('card-enter'), 300);
   }
 }
 
