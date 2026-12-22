@@ -56,14 +56,19 @@ let revealed = false;
 let cardGesture = null;
 let cardExitAnimating = false;
 let ignoreCardClickUntil = 0;
+let cardStageTimer = 0;
 let repeatCounts = new Map();
 let sessionStats = { remembered: 0, again: 0 };
 let writer = null;
+let writerLoadPromise = null;
+let writerLoadToken = 0;
 let writingChars = [];
 let writingIndex = 0;
 let writingWord = null;
 let writingMistakes = 0;
 let activeGrammarBook = '3';
+let grammarRendered = false;
+let grammarLoadPromise = null;
 
 function escapeHtml(value) {
   return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
@@ -272,11 +277,13 @@ function startSession(lessonNumber = null, nextMode = 'learn', startWordId = nul
 
 function renderCard() {
   clearCardGesture();
+  window.clearTimeout(cardStageTimer);
   const word = queue[index];
   revealed = false;
   $('flashcard').hidden = !word;
-  $('cardBack').hidden = true;
-  document.querySelector('.card-front').hidden = false;
+  setCardFace(false);
+  const stage = $('cardStage');
+  stage.classList.remove('card-enter');
   $('answerPrompt').hidden = !word;
   $('cardActions').hidden = !word;
   $('sessionDone').hidden = Boolean(word);
@@ -313,6 +320,12 @@ function renderCard() {
   const record = state.srs[word.id];
   const nextDelay = reviewIntervals[Math.min((record?.stage || 0), reviewIntervals.length - 1)];
   $('rememberBtn').querySelector('small').textContent = `Снова через ${formatInterval(nextDelay)}`;
+  if (word) {
+    requestAnimationFrame(() => {
+      if (!$('flashcard').hidden && queue[index] === word) stage.classList.add('card-enter');
+    });
+    cardStageTimer = window.setTimeout(() => stage.classList.remove('card-enter'), 240);
+  }
 }
 
 function formatInterval(milliseconds) {
@@ -321,11 +334,18 @@ function formatInterval(milliseconds) {
   if (days >= 30) return '1 мес.';
   return `${days} дн.`;
 }
+function setCardFace(showAnswer) {
+  const front = document.querySelector('.card-front');
+  const back = $('cardBack');
+  front.classList.toggle('is-visible', !showAnswer);
+  back.classList.toggle('is-visible', showAnswer);
+  front.setAttribute('aria-hidden', String(showAnswer));
+  back.setAttribute('aria-hidden', String(!showAnswer));
+}
 function flip() {
   if (!queue[index]) return;
   revealed = !revealed;
-  document.querySelector('.card-front').hidden = revealed;
-  $('cardBack').hidden = !revealed;
+  setCardFace(revealed);
   $('answerPrompt').hidden = false;
   $('cardActions').hidden = false;
   $('answerPrompt').textContent = revealed ? 'Выбери оценку или свайпни карточку' : 'Свайпни вправо — знаю · влево — не знаю';
@@ -390,6 +410,10 @@ function endCardGesture(event) {
     card.style.transform = `translateX(${direction === 'right' ? '115vw' : '-115vw'}) rotate(${tilt}deg) scale(.82)`;
     card.style.opacity = '.12';
     window.setTimeout(() => {
+      card.classList.add('swipe-reset');
+      clearCardGesture();
+      void card.offsetWidth;
+      card.classList.remove('swipe-reset');
       cardExitAnimating = false;
       answer(kind);
     }, 220);
@@ -446,7 +470,10 @@ function replaySession() {
 function progress() {
   const completedWriting = Object.keys(state.writing).filter(id => validIds.has(id) && state.writing[id]).length;
   const dueTotal = dueWords().length;
-  $('progressContent').innerHTML = `<div class="progress-summary"><article><span>Изучено</span><strong>${learnedCount(allBookWords)}</strong><small>из ${allBookWords.length} слов</small></article><article><span>Ждут повтора</span><strong>${dueTotal}</strong><small>по расписанию</small></article><article><span>Письмо</span><strong>${completedWriting}</strong><small>слов потренировано</small></article></div>` + books.map(book => {
+  const knownTotal = learnedCount(allBookWords);
+  const progressPercent = allBookWords.length ? Math.round(knownTotal / allBookWords.length * 100) : 0;
+  const goalPercent = state.goal ? Math.min(100, Math.round(state.dailyWords.length / state.goal * 100)) : 0;
+  $('progressContent').innerHTML = `<section class="progress-hero" aria-label="Общий прогресс"><div class="progress-hero-ring" style="--progress:${progressPercent * 3.6}deg"><strong>${progressPercent}%</strong><small>изучено</small></div><div class="progress-hero-copy"><span class="eyebrow">ТВОИ УЧЕБНИКИ</span><h2>${knownTotal} из ${allBookWords.length} слов</h2><p>${dueTotal} слов ждут повтора</p><button class="progress-goal" id="progressGoalOpen" type="button"><span>Сегодня</span><strong>${state.dailyWords.length} / ${state.goal}</strong><i style="--goal:${goalPercent}%"></i><em>Цель на день</em></button></div></section><div class="progress-summary"><article><span>Изучено</span><strong>${knownTotal}</strong><small>из ${allBookWords.length} слов</small></article><article><span>Ждут повтора</span><strong>${dueTotal}</strong><small>по расписанию</small></article><article><span>Письмо</span><strong>${completedWriting}</strong><small>слов потренировано</small></article></div>` + books.map(book => {
     const words = book.lessons.flatMap(lesson => lesson.sections.flatMap(section => section.words));
     const known = learnedCount(words);
     const percent = words.length ? Math.round(known / words.length * 100) : 0;
@@ -460,11 +487,14 @@ function progress() {
     }).join('');
     return `<section class="progress-book-section"><div class="progress-book-header"><div><span class="eyebrow">${escapeHtml(book.label)}</span><h2>${escapeHtml(book.title)}</h2></div><strong>${percent}%</strong></div><div class="progress-track large"><i style="width:${percent}%"></i></div><p class="progress-book-copy">${known} из ${words.length} изучено · ${dueWords(words).length} ждут повтора</p><div class="progress-lessons">${lessonsMarkup}</div></section>`;
   }).join('');
+  $('progressGoalOpen').onclick = openGoal;
   show('progress');
 }
 
 function renderGrammar() {
-  const points = Array.isArray(grammarPoints) ? grammarPoints : [];
+  if (!Array.isArray(window.grammarPoints)) return;
+  grammarRendered = true;
+  const points = window.grammarPoints;
   const query = normalize($('grammarSearch').value.trim());
   const matching = points.filter(point => matchesSearch({ hanzi: point.pattern, pinyin: point.title, translation: point.explanation }, query));
   const options = [
@@ -481,6 +511,47 @@ function renderGrammar() {
     <summary><span class="grammar-index">${String(point.lesson).padStart(2, '0')}</span><span class="grammar-card-title"><strong>${escapeHtml(point.pattern)}</strong><small>Урок ${point.lesson} · ${escapeHtml(point.title)}</small></span><span class="grammar-chevron">⌄</span></summary>
     <div class="grammar-body"><p>${escapeHtml(point.explanation)}</p>${point.example ? `<div class="grammar-example"><span>ИЗ УЧЕБНИКА</span><p lang="zh-Hans">${escapeHtml(point.example)}</p>${point.translation ? `<small>${escapeHtml(point.translation)}</small>` : ''}</div>` : ''}<span class="grammar-source">${point.book === '3' ? 'New HSK Course 3' : 'New HSK Course 4A'} · урок ${point.lesson} · 小语讲堂</span></div>
   </details>`).join('') : '<div class="empty-state"><span>⌕</span><h3>Ничего не найдено</h3><p>Попробуй другое слово или перевод.</p></div>';
+}
+
+function loadGrammarData() {
+  if (Array.isArray(window.grammarPoints)) return Promise.resolve();
+  if (grammarLoadPromise) return grammarLoadPromise;
+  grammarLoadPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'grammar.js?v=3';
+    script.async = true;
+    script.onerror = () => {
+      script.remove();
+      reject(new Error('Не удалось загрузить грамматику.'));
+    };
+    script.onload = () => {
+      if (Array.isArray(window.grammarPoints)) resolve();
+      else {
+        script.remove();
+        reject(new Error('Грамматика не загрузилась.'));
+      }
+    };
+    document.head.appendChild(script);
+  }).catch(error => {
+    grammarLoadPromise = null;
+    throw error;
+  });
+  return grammarLoadPromise;
+}
+
+function openGrammar() {
+  show('grammar');
+  if (grammarRendered) return;
+  if (Array.isArray(window.grammarPoints)) {
+    renderGrammar();
+    return;
+  }
+  $('grammarFilter').innerHTML = '';
+  $('grammarList').innerHTML = '<div class="empty-state"><span>文</span><h3>Загружаем темы</h3><p>Грамматика из двух учебников появится через секунду.</p></div>';
+  loadGrammarData().then(renderGrammar).catch(() => {
+    $('grammarList').innerHTML = '<div class="empty-state"><span>文</span><h3>Не удалось загрузить темы</h3><p>Проверь подключение к интернету и попробуй ещё раз.</p><button class="secondary-button" id="grammarRetry" type="button">Загрузить ещё раз</button></div>';
+    $('grammarRetry').onclick = openGrammar;
+  });
 }
 
 function speakCurrent(event) {
@@ -504,6 +575,58 @@ function speakCurrent(event) {
   window.speechSynthesis.speak(utterance);
 }
 
+function loadHanziWriter() {
+  if (window.HanziWriter) return Promise.resolve(window.HanziWriter);
+  if (writerLoadPromise) return writerLoadPromise;
+  writerLoadPromise = new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js';
+    script.async = true;
+    script.onload = () => {
+      if (window.HanziWriter) resolve(window.HanziWriter);
+      else {
+        script.remove();
+        reject(new Error('HanziWriter не появился после загрузки.'));
+      }
+    };
+    script.onerror = () => {
+      script.remove();
+      reject(new Error('Не удалось загрузить HanziWriter.'));
+    };
+    document.head.appendChild(script);
+  }).catch(error => {
+    writerLoadPromise = null;
+    throw error;
+  });
+  return writerLoadPromise;
+}
+
+function requestWritingModule() {
+  const request = ++writerLoadToken;
+  const wordId = writingWord?.id;
+  $('writingRetry').hidden = true;
+  $('writingReplay').hidden = true;
+  $('writingDialog').classList.add('is-loading');
+  $('writerTarget').innerHTML = '';
+  if (!writingChars.length) {
+    $('writingDialog').classList.remove('is-loading');
+    $('writingFeedback').textContent = 'В этом слове нет символа для тренировки письма.';
+    return;
+  }
+  $('writingFeedback').textContent = 'Загружаем тренировку письма…';
+  loadHanziWriter().then(() => {
+    if (request !== writerLoadToken || $('writingModal').hidden || writingWord?.id !== wordId) return;
+    $('writingDialog').classList.remove('is-loading');
+    $('writingReplay').hidden = false;
+    loadWritingCharacter();
+  }).catch(() => {
+    if (request !== writerLoadToken || $('writingModal').hidden || writingWord?.id !== wordId) return;
+    $('writingDialog').classList.remove('is-loading');
+    $('writingFeedback').textContent = 'Не удалось загрузить тренировку. Проверь подключение и попробуй ещё раз.';
+    $('writingRetry').hidden = false;
+  });
+}
+
 function openWriting() {
   const word = queue[index];
   if (!word) return;
@@ -514,21 +637,25 @@ function openWriting() {
   $('writingWordLabel').textContent = `${word.hanzi} · ${word.pinyin} · ${word.translation}`;
   $('writingFeedback').textContent = 'Проведи пальцем или мышью по подсказке.';
   $('writingNext').hidden = true;
+  $('writingRetry').hidden = true;
   $('writingNext').textContent = 'Следующий иероглиф';
   $('writingModal').hidden = false;
   document.body.classList.add('modal-open');
-  loadWritingCharacter();
+  requestWritingModule();
 }
 function loadWritingCharacter() {
   const target = $('writerTarget');
   target.innerHTML = '';
   writer = null;
+  $('writingRetry').hidden = true;
+  $('writingFeedback').textContent = 'Проведи пальцем или мышью по подсказке.';
   if (!writingChars.length) {
     $('writingFeedback').textContent = 'В этом слове нет символа для тренировки письма.';
     return;
   }
   if (typeof HanziWriter === 'undefined') {
     $('writingFeedback').textContent = 'Тренажёр письма не загрузился. Для него нужно подключение к интернету.';
+    $('writingRetry').hidden = false;
     return;
   }
   const character = writingChars[writingIndex];
@@ -547,7 +674,10 @@ function loadWritingCharacter() {
       drawingWidth: 24,
       strokeAnimationSpeed: 1.2,
       delayBetweenStrokes: 180,
-      onLoadCharDataError: () => { $('writingFeedback').textContent = `Не удалось загрузить порядок черт для «${character}». Проверь подключение.`; }
+      onLoadCharDataError: () => {
+        $('writingFeedback').textContent = `Не удалось загрузить порядок черт для «${character}». Проверь подключение и попробуй ещё раз.`;
+        $('writingRetry').hidden = false;
+      }
     });
     writer.quiz({
       onMistake: () => {
@@ -572,18 +702,22 @@ function loadWritingCharacter() {
   }
 }
 function closeWriting() {
+  writerLoadToken += 1;
   $('writingModal').hidden = true;
+  $('writingDialog').classList.remove('is-loading');
   document.body.classList.remove('modal-open');
   writer = null;
 }
 
 function openGoal() {
+  const returnView = document.querySelector('.view.active')?.id;
   $('goalOptions').innerHTML = [5, 10, 15, 20].map(value => `<button type="button" class="goal-option ${state.goal === value ? 'active' : ''}" data-goal="${value}"><strong>${value}</strong><span>новых слов в день</span></button>`).join('');
   document.querySelectorAll('[data-goal]').forEach(button => button.onclick = () => {
     state.goal = Number(button.dataset.goal);
     save();
     closeGoal();
-    renderLessons();
+    if (returnView === 'progress') progress();
+    else renderLessons();
   });
   $('goalModal').hidden = false;
   document.body.classList.add('modal-open');
@@ -620,7 +754,7 @@ $('homeProgressLink').onclick = progress;
 $('progressBack').onclick = () => show('home');
 $('navHome').onclick = () => show('home');
 $('navReview').onclick = () => startSession(null, 'review');
-$('navGrammar').onclick = () => { renderGrammar(); show('grammar'); };
+$('navGrammar').onclick = openGrammar;
 $('navProgress').onclick = progress;
 $('audioBtn').onclick = speakCurrent;
 $('answerAudioBtn').onclick = speakCurrent;
@@ -635,6 +769,15 @@ $('grammarFilter').onclick = event => {
 $('goalOpen').onclick = openGoal;
 $('goalClose').onclick = closeGoal;
 $('writingClose').onclick = closeWriting;
+$('writingRetry').onclick = () => {
+  $('writingFeedback').textContent = 'Загружаем тренировку письма…';
+  if (window.HanziWriter) {
+    $('writingRetry').hidden = true;
+    $('writingDialog').classList.add('is-loading');
+    loadWritingCharacter();
+    $('writingDialog').classList.remove('is-loading');
+  } else requestWritingModule();
+};
 $('writingReplay').onclick = () => writer?.animateCharacter();
 $('writingNext').onclick = () => {
   if (writingIndex + 1 < writingChars.length) {
@@ -651,7 +794,4 @@ document.addEventListener('keydown', event => {
   if (event.key === 'Escape') { closeWriting(); closeGoal(); }
 });
 
-renderBooks();
-renderLessons();
-renderGrammar();
 updateStats();

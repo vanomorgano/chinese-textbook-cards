@@ -6,12 +6,14 @@
   <meta name="theme-color" content="#f6f7f4">
   <meta name="description" content="Карточки китайских слов из двух учебников New HSK Course 3 и 4 上.">
   <title>字字 · Китайские карточки</title>
-  <link rel="stylesheet" href="style.css?v=9">
-  <script defer src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css?v=12">
   <script defer src="vocabulary.js?v=7"></script>
   <script defer src="vocabulary3.js?v=4"></script>
-  <script defer src="grammar.js?v=2"></script>
-  <script defer src="app.js?v=11"></script>
+  <script defer src="app.js?v=14"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -80,7 +82,7 @@
             <div class="lesson-word-list" id="lessonWordList"></div>
           </div>
         </div>
-        <div id="studyPanel" hidden>
+        <div id="studyPanel" class="laoshi-study" hidden>
           <button class="back-link" id="backLessons">← К урокам</button>
           <div class="study-heading">
             <div><p class="eyebrow" id="sessionEyebrow"></p><h2 id="sessionTitle"></h2></div>
@@ -92,12 +94,14 @@
             <div class="card-top"><span class="card-list-label" id="cardLesson"></span><button id="audioBtn" class="sound-btn" aria-label="Прослушать китайское произношение" title="Слушать">♫</button></div>
             <span class="swipe-stamp know-stamp" id="swipeKnow" aria-hidden="true">ЗНАЮ →</span>
             <span class="swipe-stamp again-stamp" id="swipeAgain" aria-hidden="true">← НЕ ЗНАЮ</span>
-            <div class="card-front"><span class="hanzi" id="hanzi"></span><span class="tap-hint" id="tapHint">Нажми, чтобы открыть ответ</span></div>
-            <div class="card-back" id="cardBack" hidden>
-              <span class="pinyin" id="pinyin"></span>
-              <span class="translation" id="translation"></span>
-              <div class="card-tools"><button class="tool-button" id="writeBtn">✎ <span>Потренировать письмо</span></button><button class="tool-button audio-small" id="answerAudioBtn">♫ <span>Послушать</span></button></div>
-              <span class="source-line" id="cardSource"></span>
+            <div class="card-stage" id="cardStage">
+              <div class="card-face card-front is-visible" aria-hidden="false"><span class="hanzi" id="hanzi"></span><span class="tap-hint" id="tapHint">Нажми, чтобы открыть ответ</span></div>
+              <div class="card-face card-back" id="cardBack" aria-hidden="true">
+                <span class="pinyin" id="pinyin"></span>
+                <span class="translation" id="translation"></span>
+                <div class="card-tools"><button class="tool-button" id="writeBtn">✎ <span>Потренировать письмо</span></button><button class="tool-button audio-small" id="answerAudioBtn">♫ <span>Послушать</span></button></div>
+                <span class="source-line" id="cardSource"></span>
+              </div>
             </div>
           </article>
           <div class="answer-prompt" id="answerPrompt">Свайпни вправо — знаю · влево — не знаю</div>
@@ -110,7 +114,7 @@
         </div>
       </section>
 
-      <section id="grammar" class="view">
+      <section id="grammar" class="view laoshi-study">
         <p class="eyebrow">ТОЛЬКО ПО НАШИМ КНИГАМ</p>
         <div class="deck-heading grammar-heading"><h1>Грамматика</h1><p>Правила сгруппированы по учебникам и урокам.</p></div>
         <label class="search-field grammar-search"><span aria-hidden="true">⌕</span><input id="grammarSearch" type="search" placeholder="Найти правило" autocomplete="off"></label>
@@ -119,7 +123,7 @@
         <div class="grammar-list" id="grammarList"></div>
       </section>
 
-      <section id="progress" class="view">
+      <section id="progress" class="view laoshi-study">
         <button class="back-link" id="progressBack">← Библиотека</button>
         <p class="eyebrow">МОЯ ПРАКТИКА</p>
         <div class="deck-heading progress-heading"><h1>Прогресс</h1><p>Статистика хранится в этом браузере.</p></div>
@@ -136,14 +140,14 @@
   </div>
 
   <div class="modal-backdrop" id="writingModal" hidden>
-    <section class="writing-dialog" role="dialog" aria-modal="true" aria-labelledby="writingTitle">
+    <section class="writing-dialog" id="writingDialog" role="dialog" aria-modal="true" aria-labelledby="writingTitle">
       <button class="modal-close" id="writingClose" aria-label="Закрыть письмо">×</button>
       <p class="eyebrow">ПИШИ ПО ПОРЯДКУ ЧЕРТ</p>
       <h2 id="writingTitle">Напиши иероглиф</h2>
       <p class="writing-word-label" id="writingWordLabel"></p>
       <div class="writer-frame"><div id="writerTarget"></div></div>
-      <p class="writing-feedback" id="writingFeedback">Проведи пальцем или мышью по подсказке.</p>
-      <div class="writing-controls"><button class="secondary-button" id="writingReplay">Показать пример</button><button class="primary-button" id="writingNext" hidden>Следующий иероглиф</button></div>
+      <p class="writing-feedback" id="writingFeedback" aria-live="polite">Проведи пальцем или мышью по подсказке.</p>
+      <div class="writing-controls"><button class="secondary-button" id="writingReplay">Показать пример</button><button class="secondary-button" id="writingRetry" hidden>Загрузить ещё раз</button><button class="primary-button" id="writingNext" hidden>Следующий иероглиф</button></div>
     </section>
   </div>
 

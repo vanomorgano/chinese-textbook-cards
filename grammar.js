@@ -133,4 +133,4 @@ const grammarPoints3 = [
   { book: '3', lesson: 18, title: 'Начиная с момента', pattern: '从 + время / событие + 起', explanation: '从……起 означает «начиная с…», обычно относится ко времени и часто ставится в начале фразы как обстоятельство.' }
 ];
 
-const grammarPoints = [...grammarPoints3, ...grammarPoints4A];
+window.grammarPoints = [...grammarPoints3, ...grammarPoints4A];
