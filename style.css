@@ -118,6 +118,26 @@ button { -webkit-tap-highlight-color: transparent; }
 .lesson-meta em { color: #c07a53; font-style: normal; }
 .lesson-progress { height: 3px; display: block; overflow: hidden; margin-top: 7px; border-radius: 9px; background: #eff1ec; }
 .lesson-progress i { height: 100%; display: block; border-radius: inherit; background: #a5c987; }
+.lesson-start-button { margin-top: 8px; margin-bottom: 16px; }
+.lesson-word-intro { margin: 0 1px 9px; }
+.lesson-word-intro > strong { color: #647d55; font-size: 11px; }
+.lesson-word-intro p { margin: 4px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.lesson-word-search { margin-bottom: 10px; }
+.lesson-word-list { display: grid; gap: 7px; }
+.lesson-word-row { width: 100%; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 11px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); color: var(--ink); text-align: left; cursor: pointer; transition: border-color .16s ease, transform .16s ease; }
+.lesson-word-row:hover { transform: translateY(-1px); border-color: #b7c8aa; }
+.lesson-word-number { width: 30px; height: 30px; flex: none; display: grid; place-items: center; border-radius: 10px; background: #eef2e9; color: #75846b; font-size: 9px; font-weight: 700; }
+.lesson-word-copy { flex: 1; min-width: 0; display: grid; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 9px; row-gap: 2px; }
+.lesson-word-copy strong { color: #20362a; font: 500 21px/1.2 'Noto Serif SC', serif; }
+.lesson-word-copy > span { overflow: hidden; color: #738967; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
+.lesson-word-copy small { grid-column: 1 / -1; overflow-wrap: anywhere; color: #78827a; font-size: 10px; line-height: 1.4; }
+.lesson-word-tail { display: grid; justify-items: end; gap: 5px; flex: none; }
+.lesson-word-status { padding: 3px 6px; border-radius: 8px; font-size: 8px; font-weight: 600; white-space: nowrap; }
+.lesson-word-status.new { background: #f0f2ed; color: #849080; }
+.lesson-word-status.learned { background: #edf4e6; color: #64824e; }
+.lesson-word-status.learning { background: #edf0f7; color: #6e7c9e; }
+.lesson-word-status.due { background: #faeee7; color: #a36c4c; }
+.lesson-word-arrow { color: #91a183; font-size: 15px; line-height: 1; }
 
 .study-heading { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding: 14px 0 12px; }
 .study-heading .eyebrow { margin-bottom: 4px; }

@@ -149,7 +149,56 @@ function renderLessons() {
       <span class="lesson-info"><span class="lesson-title-line"><strong>${escapeHtml(lesson.title)}</strong><span class="lesson-arrow">↗</span></span><small>${escapeHtml(lesson.russian)}</small><span class="lesson-meta">${words.length} слов <b>·</b> ${known} изучено ${dueInLesson ? `<b>·</b> <em>${dueInLesson} повторить</em>` : ''}</span><span class="lesson-progress"><i style="width:${percentDone}%"></i></span></span>
     </button>`;
   }).join('');
-  document.querySelectorAll('[data-lesson]').forEach(button => button.onclick = () => startSession(Number(button.dataset.lesson)));
+  document.querySelectorAll('[data-lesson]').forEach(button => button.onclick = () => openLesson(Number(button.dataset.lesson)));
+}
+
+function lessonWords(lesson) {
+  return lesson.sections.flatMap(section => section.words);
+}
+
+function wordNumberInLesson(word) {
+  const lesson = lessons.find(item => item.number === word.lesson);
+  return lesson ? lessonWords(lesson).findIndex(item => item.id === word.id) + 1 : 0;
+}
+
+function openLesson(lessonNumber) {
+  const lesson = lessons.find(item => item.number === lessonNumber);
+  if (!lesson) return;
+  selectedLesson = lessonNumber;
+  $('deckBookLabel').textContent = activeBook.label;
+  $('deckTitle').textContent = `Урок ${lesson.number}`;
+  $('deckSubtitle').textContent = `${lesson.title} · ${lesson.russian}`;
+  $('lessonCatalog').hidden = true;
+  $('lessonDetail').hidden = false;
+  $('lessonOverview').hidden = false;
+  $('studyPanel').hidden = true;
+  $('lessonWordSearch').value = '';
+  renderLessonWords();
+  show('deck');
+}
+
+function renderLessonWords() {
+  const lesson = lessons.find(item => item.number === selectedLesson);
+  if (!lesson) return;
+  const words = lessonWords(lesson);
+  const query = normalize($('lessonWordSearch').value.trim());
+  const filtered = words.filter(word => matchesSearch(word, query));
+  $('lessonWordCount').textContent = query ? `${filtered.length} из ${words.length} слов` : `${words.length} слов · порядок учебника`;
+  $('lessonWordList').innerHTML = filtered.length ? filtered.map(word => {
+    const status = due(word)
+      ? '<span class="lesson-word-status due">К повтору</span>'
+      : state.known.includes(word.id)
+        ? '<span class="lesson-word-status learned">Изучено</span>'
+        : state.srs[word.id]
+          ? '<span class="lesson-word-status learning">В изучении</span>'
+          : '<span class="lesson-word-status new">Новое</span>';
+    return `<button class="lesson-word-row" type="button" data-word-id="${escapeHtml(word.id)}">
+      <span class="lesson-word-number">${String(wordNumberInLesson(word)).padStart(2, '0')}</span>
+      <span class="lesson-word-copy"><strong lang="zh-Hans">${escapeHtml(word.hanzi)}</strong><span>${escapeHtml(word.pinyin)}</span><small>${escapeHtml(word.translation)}</small></span>
+      <span class="lesson-word-tail">${status}<span class="lesson-word-arrow" aria-hidden="true">→</span></span>
+    </button>`;
+  }).join('') : '<div class="empty-state"><span>⌕</span><h3>Слово не найдено</h3><p>Попробуй другой иероглиф, пиньинь или перевод.</p></div>';
+  document.querySelectorAll('[data-word-id]').forEach(button => button.onclick = () => startSession(selectedLesson, 'learn', button.dataset.wordId));
 }
 
 function openBook(bookId = activeBook.id) {
@@ -161,6 +210,8 @@ function openBook(bookId = activeBook.id) {
   $('deckBookLabel').textContent = activeBook.label;
   $('deckTitle').textContent = 'Уроки';
   $('deckSubtitle').textContent = `${allWords.length} слов · порядок учебника сохранён`;
+  $('lessonCatalog').hidden = false;
+  $('lessonDetail').hidden = true;
   $('lessonOverview').hidden = false;
   $('studyPanel').hidden = true;
   renderLessons();
@@ -174,10 +225,13 @@ function scopedWords() {
 function matchesSearch(word, query) {
   return !query || normalize(`${word.hanzi} ${word.pinyin} ${word.translation}`).includes(query);
 }
-function makeQueue() {
+function makeQueue(startWordId = null) {
   const query = normalize($('searchInput').value.trim());
   const words = scopedWords().filter(word => matchesSearch(word, query));
-  if (mode === 'review') {
+  if (startWordId) {
+    const startIndex = words.findIndex(word => word.id === startWordId);
+    queue = startIndex >= 0 ? words.slice(startIndex) : [];
+  } else if (mode === 'review') {
     queue = words.filter(word => due(word));
   } else {
     const review = words.filter(word => due(word));
@@ -193,7 +247,7 @@ function makeQueue() {
   renderCard();
 }
 
-function startSession(lessonNumber = null, nextMode = 'learn') {
+function startSession(lessonNumber = null, nextMode = 'learn', startWordId = null) {
   selectedLesson = lessonNumber;
   mode = nextMode;
   const lesson = lessons.find(item => item.number === lessonNumber);
@@ -205,7 +259,7 @@ function startSession(lessonNumber = null, nextMode = 'learn') {
   $('lessonOverview').hidden = true;
   $('studyPanel').hidden = false;
   $('searchInput').value = '';
-  makeQueue();
+  makeQueue(startWordId);
   show('deck');
 }
 
@@ -238,7 +292,7 @@ function renderCard() {
   }
   $('sessionDone').hidden = true;
   $('restartBtn').hidden = true;
-  $('cardLesson').textContent = `Урок ${word.lesson} · слово ${word.lessonOrder}`;
+  $('cardLesson').textContent = `Урок ${word.lesson} · слово ${wordNumberInLesson(word)}`;
   $('hanzi').textContent = word.hanzi;
   $('pinyin').textContent = word.pinyin;
   $('translation').textContent = word.translation;
@@ -470,9 +524,12 @@ $('againBtn').onclick = () => answer('again');
 $('rememberBtn').onclick = () => answer('remember');
 $('restartBtn').onclick = replaySession;
 $('startAll').onclick = () => startSession();
+$('startLessonCards').onclick = () => startSession(selectedLesson);
 $('searchInput').oninput = makeQueue;
+$('lessonWordSearch').oninput = renderLessonWords;
 $('backHome').onclick = () => show('home');
-$('backLessons').onclick = () => openBook(activeBook.id);
+$('backLessonList').onclick = () => openBook(activeBook.id);
+$('backLessons').onclick = () => selectedLesson === null ? openBook(activeBook.id) : openLesson(selectedLesson);
 $('progressOpen').onclick = progress;
 $('homeProgressLink').onclick = progress;
 $('progressBack').onclick = () => show('home');

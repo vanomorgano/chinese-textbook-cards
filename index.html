@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#f6f7f4">
   <meta name="description" content="Карточки китайских слов из двух учебников New HSK Course 3 и 4 上.">
   <title>字字 · Китайские карточки</title>
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <script defer src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
-  <script defer src="vocabulary.js?v=5"></script>
-  <script defer src="vocabulary3.js?v=2"></script>
+  <script defer src="vocabulary.js?v=6"></script>
+  <script defer src="vocabulary3.js?v=3"></script>
   <script defer src="grammar.js?v=2"></script>
-  <script defer src="app.js?v=7"></script>
+  <script defer src="app.js?v=8"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -66,10 +66,19 @@
           <p id="deckSubtitle"></p>
         </div>
         <div id="lessonOverview">
+          <div id="lessonCatalog">
           <div class="book-progress-card" id="bookProgressCard"></div>
           <button class="all-lessons" id="startAll"><span><strong>Продолжить обучение</strong><small>Повторы, затем новые слова по порядку</small></span><b>→</b></button>
           <div class="lesson-heading"><h2>Уроки</h2><span id="lessonCountLabel"></span></div>
           <div class="lesson-list" id="lessonList"></div>
+          </div>
+          <div id="lessonDetail" hidden>
+            <button class="back-link" id="backLessonList">← Все уроки</button>
+            <button class="all-lessons lesson-start-button" id="startLessonCards"><span><strong>Начать карточки по порядку</strong><small>Повторы, затем новые слова этого урока</small></span><b>→</b></button>
+            <div class="lesson-word-intro"><strong id="lessonWordCount"></strong><p>Нажми на слово, чтобы открыть карточку и продолжить по порядку до конца урока.</p></div>
+            <label class="search-field lesson-word-search"><span aria-hidden="true">⌕</span><input id="lessonWordSearch" type="search" placeholder="Найти слово в уроке" autocomplete="off"></label>
+            <div class="lesson-word-list" id="lessonWordList"></div>
+          </div>
         </div>
         <div id="studyPanel" hidden>
           <button class="back-link" id="backLessons">← К урокам</button>

@@ -4698,7 +4698,7 @@ const textbook4A = [
             "id": "4a-10-4-10",
             "hanzi": "光",
             "pinyin": "guāng",
-            "translation": "израсходованный; закончился",
+            "translation": "без остатка; дочиста",
             "lesson": 10,
             "text": 4,
             "page": 115,
