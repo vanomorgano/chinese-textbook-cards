@@ -53,6 +53,8 @@ let queue = [];
 let sessionStartWords = [];
 let index = 0;
 let revealed = false;
+let cardGesture = null;
+let ignoreCardClickUntil = 0;
 let repeatCounts = new Map();
 let sessionStats = { remembered: 0, again: 0 };
 let writer = null;
@@ -264,13 +266,14 @@ function startSession(lessonNumber = null, nextMode = 'learn', startWordId = nul
 }
 
 function renderCard() {
+  clearCardGesture();
   const word = queue[index];
   revealed = false;
   $('flashcard').hidden = !word;
   $('cardBack').hidden = true;
   document.querySelector('.card-front').hidden = false;
-  $('answerPrompt').hidden = true;
-  $('cardActions').hidden = true;
+  $('answerPrompt').hidden = !word;
+  $('cardActions').hidden = !word;
   $('sessionDone').hidden = Boolean(word);
   $('restartBtn').hidden = true;
   $('audioBtn').hidden = !word;
@@ -278,7 +281,7 @@ function renderCard() {
     $('cardProgress').textContent = queue.length ? 'Сессия завершена' : 'Нет карточек';
     $('sessionProgressBar').style.width = queue.length ? '100%' : '0%';
     if (queue.length) {
-      $('sessionDone').innerHTML = `<span class="done-mark">✓</span><h3>На сегодня всё</h3><p>${sessionStats.remembered} слов отмечено «Помню» · ${sessionStats.again} отправлено на повторение.</p><small>Слова на повтор назначены с интервалом. Прогресс сохранён в этом браузере.</small>`;
+      $('sessionDone').innerHTML = `<span class="done-mark">✓</span><h3>На сегодня всё</h3><p>${sessionStats.remembered} слов отмечено «Знаю» · ${sessionStats.again} отправлено на повторение.</p><small>Слова на повтор назначены с интервалом. Прогресс сохранён в этом браузере.</small>`;
       $('restartBtn').hidden = false;
     } else {
       const text = mode === 'review'
@@ -300,6 +303,7 @@ function renderCard() {
   $('cardProgress').textContent = `${index + 1} / ${queue.length}`;
   $('sessionProgressBar').style.width = `${Math.max(4, index / queue.length * 100)}%`;
   $('tapHint').textContent = 'Нажми, чтобы открыть ответ';
+  $('answerPrompt').textContent = 'Свайпни вправо — знаю · влево — не знаю';
   $('againBtn').querySelector('small').textContent = 'Через 10 минут';
   const record = state.srs[word.id];
   const nextDelay = reviewIntervals[Math.min((record?.stage || 0), reviewIntervals.length - 1)];
@@ -317,9 +321,53 @@ function flip() {
   revealed = !revealed;
   document.querySelector('.card-front').hidden = revealed;
   $('cardBack').hidden = !revealed;
-  $('answerPrompt').hidden = !revealed;
-  $('cardActions').hidden = !revealed;
+  $('answerPrompt').hidden = false;
+  $('cardActions').hidden = false;
+  $('answerPrompt').textContent = revealed ? 'Выбери оценку или свайпни карточку' : 'Свайпни вправо — знаю · влево — не знаю';
   $('tapHint').textContent = revealed ? '' : 'Нажми, чтобы открыть ответ';
+}
+
+function clearCardGesture() {
+  const card = $('flashcard');
+  card.style.transform = '';
+  card.classList.remove('dragging', 'swipe-right', 'swipe-left');
+  cardGesture = null;
+}
+
+function beginCardGesture(event) {
+  if (!queue[index] || event.isPrimary === false || (event.pointerType === 'mouse' && event.button !== 0)) return;
+  if (event.target.closest?.('button')) return;
+  cardGesture = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, axis: null };
+  $('flashcard').setPointerCapture(event.pointerId);
+}
+
+function moveCardGesture(event) {
+  if (!cardGesture || cardGesture.pointerId !== event.pointerId) return;
+  const dx = event.clientX - cardGesture.x;
+  const dy = event.clientY - cardGesture.y;
+  if (!cardGesture.axis) {
+    if (Math.max(Math.abs(dx), Math.abs(dy)) < 8) return;
+    cardGesture.axis = Math.abs(dx) > Math.abs(dy) ? 'horizontal' : 'vertical';
+  }
+  if (cardGesture.axis !== 'horizontal') return;
+  if (event.cancelable) event.preventDefault();
+  const card = $('flashcard');
+  card.classList.add('dragging');
+  card.classList.toggle('swipe-right', dx > 0);
+  card.classList.toggle('swipe-left', dx < 0);
+  const tilt = Math.max(-9, Math.min(9, dx / 24));
+  card.style.transform = `translateX(${dx}px) rotate(${tilt}deg)`;
+}
+
+function endCardGesture(event) {
+  if (!cardGesture || cardGesture.pointerId !== event.pointerId) return;
+  const dx = event.clientX - cardGesture.x;
+  const dy = event.clientY - cardGesture.y;
+  const horizontal = cardGesture.axis === 'horizontal' && Math.abs(dx) > Math.abs(dy) * 1.2;
+  const answered = horizontal && Math.abs(dx) >= 72;
+  if (horizontal && Math.abs(dx) >= 12) ignoreCardClickUntil = Date.now() + 450;
+  clearCardGesture();
+  if (answered) answer(dx > 0 ? 'remember' : 'again');
 }
 
 function noteNewWord(word) {
@@ -332,7 +380,7 @@ function noteNewWord(word) {
 }
 function answer(kind) {
   const word = queue[index];
-  if (!word || !revealed) return;
+  if (!word) return;
   noteNewWord(word);
   const old = state.srs[word.id] || { stage: 0, lapses: 0 };
   if (kind === 'again') {
@@ -516,7 +564,14 @@ function closeGoal() {
   document.body.classList.remove('modal-open');
 }
 
-$('flashcard').onclick = flip;
+$('flashcard').addEventListener('pointerdown', beginCardGesture);
+$('flashcard').addEventListener('pointermove', moveCardGesture);
+$('flashcard').addEventListener('pointerup', endCardGesture);
+$('flashcard').addEventListener('pointercancel', clearCardGesture);
+$('flashcard').onclick = event => {
+  if (Date.now() < ignoreCardClickUntil) { event.preventDefault(); return; }
+  flip();
+};
 $('flashcard').onkeydown = event => {
   if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); flip(); }
 };

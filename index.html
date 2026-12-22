@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#f6f7f4">
   <meta name="description" content="Карточки китайских слов из двух учебников New HSK Course 3 и 4 上.">
   <title>字字 · Китайские карточки</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
   <script defer src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.5/dist/hanzi-writer.min.js"></script>
   <script defer src="vocabulary.js?v=6"></script>
   <script defer src="vocabulary3.js?v=3"></script>
   <script defer src="grammar.js?v=2"></script>
-  <script defer src="app.js?v=8"></script>
+  <script defer src="app.js?v=9"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -88,9 +88,11 @@
           </div>
           <div class="study-progress-track"><span id="sessionProgressBar"></span></div>
           <label class="search-field"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Найти слово или перевод" autocomplete="off"></label>
-          <article class="flashcard" id="flashcard" tabindex="0" aria-label="Карточка. Нажми, чтобы показать ответ">
+          <article class="flashcard" id="flashcard" tabindex="0" aria-label="Карточка. Нажми, чтобы показать ответ, или свайпни вправо, если знаешь, и влево, если не знаешь">
             <div class="card-top"><span class="card-list-label" id="cardLesson"></span><button id="audioBtn" class="sound-btn" aria-label="Прослушать китайское произношение" title="Слушать">♫</button></div>
-            <div class="card-front"><span class="hanzi" id="hanzi"></span><span class="tap-hint" id="tapHint">Нажми на карточку, чтобы увидеть ответ</span></div>
+            <span class="swipe-stamp know-stamp" id="swipeKnow" aria-hidden="true">ЗНАЮ →</span>
+            <span class="swipe-stamp again-stamp" id="swipeAgain" aria-hidden="true">← НЕ ЗНАЮ</span>
+            <div class="card-front"><span class="hanzi" id="hanzi"></span><span class="tap-hint" id="tapHint">Нажми, чтобы открыть ответ</span></div>
             <div class="card-back" id="cardBack" hidden>
               <span class="pinyin" id="pinyin"></span>
               <span class="translation" id="translation"></span>
@@ -98,10 +100,10 @@
               <span class="source-line" id="cardSource"></span>
             </div>
           </article>
-          <div class="answer-prompt" id="answerPrompt">Вспомни значение и произношение</div>
+          <div class="answer-prompt" id="answerPrompt">Свайпни вправо — знаю · влево — не знаю</div>
           <div class="card-actions" id="cardActions">
-            <button class="action again" id="againBtn"><span class="action-icon">↻</span><span>Повторить</span><small>Скоро снова</small></button>
-            <button class="action remembered" id="rememberBtn"><span class="action-icon">✓</span><span>Помню</span><small>Следующий интервал</small></button>
+            <button class="action again" id="againBtn"><span class="action-icon">←</span><span>Не знаю</span><small>Скоро снова</small></button>
+            <button class="action remembered" id="rememberBtn"><span class="action-icon">→</span><span>Знаю</span><small>Следующий интервал</small></button>
           </div>
           <div class="session-done" id="sessionDone" hidden></div>
           <button class="restart" id="restartBtn" hidden>Пройти список ещё раз</button>
