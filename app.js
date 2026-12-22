@@ -2,198 +2,498 @@ const books = [
   { id: '3', lessons: textbook3, title: '新 HSK 教程 3', subtitle: 'New HSK Course 3', label: 'NEW HSK COURSE 3' },
   { id: '4a', lessons: textbook4A, title: '新 HSK 教程 4 上', subtitle: 'New HSK Course 4A · первая часть', label: 'NEW HSK COURSE 4A' }
 ];
+
 const allBookWords = books.flatMap(book => book.lessons.flatMap(lesson => lesson.sections.flatMap(section => section.words)));
 const validIds = new Set(allBookWords.map(word => word.id));
 const bookByWordId = new Map(books.flatMap(book => book.lessons.flatMap(lesson => lesson.sections.flatMap(section => section.words.map(word => [word.id, book])))));
 const $ = id => document.getElementById(id);
-const storageKey = 'zizi-progress-v2';
-let saved;
-try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch { saved = {}; }
+const storageKey = 'zizi-progress-v3';
+const oldStorageKey = 'zizi-progress-v2';
+const reviewIntervals = [1, 3, 7, 14, 30, 60, 90].map(days => days * 24 * 60 * 60 * 1000);
+const againDelay = 10 * 60 * 1000;
+const defaultGoal = 10;
+
+function readStorage() {
+  for (const key of [storageKey, oldStorageKey]) {
+    try {
+      const value = JSON.parse(localStorage.getItem(key) || 'null');
+      if (value && typeof value === 'object') return value;
+    } catch { /* damaged local data should not prevent the app from opening */ }
+  }
+  return {};
+}
+
+const saved = readStorage();
+const knownIds = [...new Set((Array.isArray(saved.known) ? saved.known : []).filter(id => validIds.has(id)))];
+const srs = saved.srs && typeof saved.srs === 'object' ? { ...saved.srs } : {};
+for (const id of Object.keys(srs)) if (!validIds.has(id)) delete srs[id];
+for (const id of (Array.isArray(saved.review) ? saved.review : [])) {
+  if (validIds.has(id) && !srs[id]) srs[id] = { stage: 0, dueAt: 0, lapses: 0 };
+}
+// Old “Знаю” marks stay visible as learned words and enter the first review interval.
+for (const id of knownIds) {
+  if (!srs[id]) srs[id] = { stage: 1, dueAt: Date.now() + reviewIntervals[0], lapses: 0 };
+}
+const today = () => new Date().toLocaleDateString('sv-SE');
 const state = {
-  known: [...new Set((saved.known || []).filter(id => validIds.has(id)))],
-  review: [...new Set((saved.review || []).filter(id => validIds.has(id)))]
+  known: knownIds,
+  srs,
+  writing: saved.writing && typeof saved.writing === 'object' ? { ...saved.writing } : {},
+  dailyDate: saved.dailyDate === today() ? today() : today(),
+  dailyWords: saved.dailyDate === today() && Array.isArray(saved.dailyWords) ? [...new Set(saved.dailyWords.filter(id => validIds.has(id)))] : [],
+  goal: Number.isInteger(saved.goal) && saved.goal >= 1 && saved.goal <= 100 ? saved.goal : defaultGoal
 };
-let selectedLesson = null;
+
 let activeBook = books[1];
 let lessons = activeBook.lessons;
 let allWords = lessons.flatMap(lesson => lesson.sections.flatMap(section => section.words));
+let selectedLesson = null;
 let mode = 'learn';
 let queue = [];
+let sessionStartWords = [];
 let index = 0;
 let revealed = false;
+let repeatCounts = new Map();
+let sessionStats = { remembered: 0, again: 0 };
+let writer = null;
+let writingChars = [];
+let writingIndex = 0;
+let writingWord = null;
+let writingMistakes = 0;
 
-function normalize(value) {
-  return value.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char]));
 }
-function save() {
+function normalize(value) {
+  return String(value ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+function due(word, at = Date.now()) {
+  const record = state.srs[word.id];
+  return Boolean(record && Number(record.dueAt) <= at);
+}
+function dueWords(words = allBookWords) {
+  return words.filter(word => due(word));
+}
+function learnedCount(words) {
+  return words.filter(word => state.known.includes(word.id)).length;
+}
+function writeState() {
   localStorage.setItem(storageKey, JSON.stringify(state));
-  updateStats();
-  renderLessons();
 }
 function updateStats() {
-  $('knownCount').textContent = state.known.length;
-  $('reviewCount').textContent = state.review.length;
-  $('reviewBadge').textContent = state.review.length;
+  if (state.dailyDate !== today()) {
+    state.dailyDate = today();
+    state.dailyWords = [];
+  }
+  const totalKnown = learnedCount(allBookWords);
+  const dueCount = dueWords().length;
+  const percent = allBookWords.length ? Math.round(totalKnown / allBookWords.length * 100) : 0;
+  $('knownCount').textContent = totalKnown;
   $('totalCount').textContent = allBookWords.length;
+  $('dueCount').textContent = dueCount;
+  $('reviewBadge').textContent = dueCount;
+  $('overallPercent').textContent = `${percent}%`;
+  $('overallRing').style.setProperty('--progress', `${percent * 3.6}deg`);
+  $('overallTitle').textContent = percent >= 100 ? 'Все слова изучены' : totalKnown ? `Продолжим: ${100 - percent}% осталось` : 'Начни с первого урока';
+  $('todayProgress').textContent = `${state.dailyWords.length} из ${state.goal} новых слов`;
+  $('sessionProgressBar').style.width = queue.length ? `${Math.min(100, index / queue.length * 100)}%` : '0%';
+  renderBooks();
+  if (lessons.length) renderLessons();
 }
+function save() {
+  writeState();
+  updateStats();
+}
+
 function show(view) {
   document.querySelectorAll('.view').forEach(element => element.classList.toggle('active', element.id === view));
-  $('navHome').classList.toggle('selected', view !== 'review');
-  $('navReview').classList.toggle('selected', view === 'review');
-  window.scrollTo(0, 0);
+  $('navHome').classList.toggle('selected', view === 'home' || (view === 'deck' && mode !== 'review'));
+  $('navReview').classList.toggle('selected', view === 'deck' && mode === 'review');
+  $('navGrammar').classList.toggle('selected', view === 'grammar');
+  $('navProgress').classList.toggle('selected', view === 'progress');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
 function renderBooks() {
-  $('bookList').innerHTML = `
-    <button class="book-card" id="open3">
-      <span class="book-cover orange"><span class="cover-hsk">新HSK</span><span class="cover-level">3</span><span class="cover-small">教程 · COURSE</span></span>
-      <span class="book-info"><strong>新 HSK 教程 3</strong><small>New HSK Course 3</small><span class="book-count">18 уроков · ${textbook3.flatMap(lesson => lesson.sections.flatMap(section => section.words)).length} карточек</span></span><span class="book-arrow">→</span>
-    </button>
-    <button class="book-card" id="open4A">
-      <span class="book-cover"><span class="cover-hsk">新HSK</span><span class="cover-level">4</span><span class="cover-small">教程 · COURSE</span></span>
-      <span class="book-info"><strong>新 HSK 教程 4 上</strong><small>New HSK Course 4A · первая часть</small><span class="book-count">10 уроков · ${textbook4A.flatMap(lesson => lesson.sections.flatMap(section => section.words)).length} карточек</span></span><span class="book-arrow">→</span>
+  $('bookList').innerHTML = books.map(book => {
+    const words = book.lessons.flatMap(lesson => lesson.sections.flatMap(section => section.words));
+    const learned = learnedCount(words);
+    const percent = words.length ? Math.round(learned / words.length * 100) : 0;
+    const coverClass = book.id === '3' ? 'cover-three' : 'cover-four';
+    const level = book.id === '3' ? '3' : '4';
+    const part = book.id === '3' ? '' : '<small class="cover-part">上 · A</small>';
+    return `<button class="book-card" data-book="${book.id}">
+      <span class="book-cover ${coverClass}" aria-hidden="true"><span class="cover-shine"></span><span class="cover-hsk">新HSK</span><span class="cover-level">${level}</span>${part}<span class="cover-small">教程</span></span>
+      <span class="book-info"><span class="eyebrow">${escapeHtml(book.label)}</span><strong>${escapeHtml(book.title)}</strong><small>${escapeHtml(book.subtitle)}</small><span class="book-count">${book.lessons.length} уроков · ${words.length} слов</span><span class="book-progress-mini"><i style="width:${percent}%"></i></span><span class="book-progress-text">${learned} из ${words.length} изучено</span></span><span class="book-arrow" aria-hidden="true">↗</span>
     </button>`;
-  $('open3').onclick = () => openBook('3');
-  $('open4A').onclick = () => openBook('4a');
+  }).join('');
+  document.querySelectorAll('[data-book]').forEach(button => button.onclick = () => openBook(button.dataset.book));
 }
+
 function renderLessons() {
+  if (!$('lessonList')) return;
+  $('lessonCountLabel').textContent = `${lessons.length} уроков`;
+  const dueBook = dueWords(allWords).length;
+  const knownBook = learnedCount(allWords);
+  const percent = allWords.length ? Math.round(knownBook / allWords.length * 100) : 0;
+  $('bookProgressCard').innerHTML = `<div class="book-progress-top"><span>ПРОГРЕСС УЧЕБНИКА</span><strong>${percent}%</strong></div><div class="book-progress-track"><i style="width:${percent}%"></i></div><div class="book-progress-bottom"><span>${knownBook} из ${allWords.length} изучено</span><span>${dueBook} к повторению</span></div>`;
+  $('startAll').querySelector('small').textContent = dueBook ? `${dueBook} повторов · затем новые слова по порядку` : `Новые слова по порядку · цель ${state.goal} в день`;
   $('lessonList').innerHTML = lessons.map(lesson => {
     const words = lesson.sections.flatMap(section => section.words);
-    const known = words.filter(word => state.known.includes(word.id)).length;
+    const known = learnedCount(words);
+    const dueInLesson = dueWords(words).length;
+    const percentDone = words.length ? Math.round(known / words.length * 100) : 0;
     return `<button class="lesson-card" data-lesson="${lesson.number}">
       <span class="lesson-number">${String(lesson.number).padStart(2, '0')}</span>
-      <span class="lesson-info"><strong>${lesson.title}</strong><small>${lesson.russian}</small><span>${words.length} слов · знаю ${known}</span></span>
-      <span class="lesson-arrow">→</span></button>`;
+      <span class="lesson-info"><span class="lesson-title-line"><strong>${escapeHtml(lesson.title)}</strong><span class="lesson-arrow">↗</span></span><small>${escapeHtml(lesson.russian)}</small><span class="lesson-meta">${words.length} слов <b>·</b> ${known} изучено ${dueInLesson ? `<b>·</b> <em>${dueInLesson} повторить</em>` : ''}</span><span class="lesson-progress"><i style="width:${percentDone}%"></i></span></span>
+    </button>`;
   }).join('');
-  document.querySelectorAll('[data-lesson]').forEach(button => {
-    button.onclick = () => startSession(Number(button.dataset.lesson));
-  });
+  document.querySelectorAll('[data-lesson]').forEach(button => button.onclick = () => startSession(Number(button.dataset.lesson)));
 }
+
 function openBook(bookId = activeBook.id) {
   activeBook = books.find(book => book.id === bookId) || books[1];
   lessons = activeBook.lessons;
   allWords = lessons.flatMap(lesson => lesson.sections.flatMap(section => section.words));
   selectedLesson = null;
+  mode = 'learn';
   $('deckBookLabel').textContent = activeBook.label;
   $('deckTitle').textContent = 'Уроки';
-  $('deckSubtitle').textContent = `${allWords.length} карточек · ${lessons.length} уроков · 4 текста в каждом`;
+  $('deckSubtitle').textContent = `${allWords.length} слов · порядок учебника сохранён`;
   $('lessonOverview').hidden = false;
   $('studyPanel').hidden = true;
   renderLessons();
   show('deck');
 }
+
+function scopedWords() {
+  const source = mode === 'review' ? allBookWords : allWords;
+  return source.filter(word => selectedLesson === null || word.lesson === selectedLesson);
+}
+function matchesSearch(word, query) {
+  return !query || normalize(`${word.hanzi} ${word.pinyin} ${word.translation}`).includes(query);
+}
+function makeQueue() {
+  const query = normalize($('searchInput').value.trim());
+  const words = scopedWords().filter(word => matchesSearch(word, query));
+  if (mode === 'review') {
+    queue = words.filter(word => due(word));
+  } else {
+    const review = words.filter(word => due(word));
+    const newWords = words.filter(word => !state.known.includes(word.id) && !state.srs[word.id]);
+    const remaining = Math.max(0, state.goal - state.dailyWords.length);
+    queue = [...review, ...newWords.slice(0, remaining)];
+  }
+  sessionStartWords = [...queue];
+  index = 0;
+  repeatCounts = new Map();
+  sessionStats = { remembered: 0, again: 0 };
+  $('sessionProgressBar').style.width = '0%';
+  renderCard();
+}
+
 function startSession(lessonNumber = null, nextMode = 'learn') {
   selectedLesson = lessonNumber;
   mode = nextMode;
   const lesson = lessons.find(item => item.number === lessonNumber);
   $('deckBookLabel').textContent = mode === 'review' ? 'ПОВТОРЕНИЕ' : activeBook.label;
   $('deckTitle').textContent = mode === 'review' ? 'Повторение' : lesson ? `Урок ${lesson.number}` : 'Все слова';
-  $('deckSubtitle').textContent = mode === 'review' ? 'Слова, которые ты отметил для повторения' : lesson ? `${lesson.title} · ${lesson.russian}` : `Слова всех ${lessons.length} уроков по порядку`;
+  $('deckSubtitle').textContent = mode === 'review' ? 'Сначала слова, срок повтора которых наступил' : lesson ? `${lesson.title} · ${lesson.russian}` : `Порядок слов из ${activeBook.title}`;
+  $('sessionEyebrow').textContent = mode === 'review' ? 'ПОВТОРЕНИЕ' : lesson ? `УРОК ${lesson.number}` : activeBook.label;
+  $('sessionTitle').textContent = mode === 'review' ? 'Карточки к повторению' : lesson ? `Урок ${lesson.number}` : 'Все слова';
   $('lessonOverview').hidden = true;
   $('studyPanel').hidden = false;
-  $('textFilter').innerHTML = '<option value="0">Все тексты</option>' + [1,2,3,4].map(number => `<option value="${number}">Текст ${number}</option>`).join('');
-  $('textFilter').value = '0';
   $('searchInput').value = '';
   makeQueue();
   show('deck');
 }
-function makeQueue() {
-  const text = Number($('textFilter').value);
-  const query = normalize($('searchInput').value.trim());
-  const sourceWords = mode === 'review' ? allBookWords : allWords;
-  queue = sourceWords.filter(word =>
-    (selectedLesson === null || word.lesson === selectedLesson) &&
-    (mode !== 'review' || state.review.includes(word.id)) &&
-    (!text || word.text === text) &&
-    (!query || normalize(`${word.hanzi} ${word.pinyin} ${word.translation}`).includes(query))
-  );
-  index = 0;
-  renderCard();
-}
+
 function renderCard() {
   const word = queue[index];
   revealed = false;
+  $('flashcard').hidden = !word;
   $('cardBack').hidden = true;
   document.querySelector('.card-front').hidden = false;
+  $('answerPrompt').hidden = true;
+  $('cardActions').hidden = true;
+  $('sessionDone').hidden = Boolean(word);
+  $('restartBtn').hidden = true;
   $('audioBtn').hidden = !word;
-  $('cardActions').hidden = !word;
-  $('restartBtn').hidden = index < queue.length || queue.length === 0;
-  if (!queue.length) {
-    $('cardLesson').textContent = '';
-    $('hanzi').textContent = '—';
-    $('tapHint').textContent = mode === 'review' && !state.review.length ? 'Пока нет слов для повторения' : 'По этому фильтру слов нет';
-    $('cardProgress').textContent = '0 карточек';
-    $('cardSource').textContent = '';
-    return;
-  }
   if (!word) {
-    $('cardLesson').textContent = 'Готово';
-    $('hanzi').textContent = '✓';
-    $('tapHint').textContent = 'Сессия завершена';
-    $('cardProgress').textContent = `${queue.length} из ${queue.length}`;
-    $('cardSource').textContent = '';
+    $('cardProgress').textContent = queue.length ? 'Сессия завершена' : 'Нет карточек';
+    $('sessionProgressBar').style.width = queue.length ? '100%' : '0%';
+    if (queue.length) {
+      $('sessionDone').innerHTML = `<span class="done-mark">✓</span><h3>На сегодня всё</h3><p>${sessionStats.remembered} слов отмечено «Помню» · ${sessionStats.again} отправлено на повторение.</p><small>Слова на повтор назначены с интервалом. Прогресс сохранён в этом браузере.</small>`;
+      $('restartBtn').hidden = false;
+    } else {
+      const text = mode === 'review'
+        ? 'Сейчас нет слов, срок повтора которых наступил.'
+        : state.dailyWords.length >= state.goal
+          ? `Дневная цель ${state.goal} новых слов выполнена. Можно пройти повторение или вернуться завтра.`
+          : 'По этому запросу нет доступных карточек. Возможно, все слова уже изучены или ждут срока повтора.';
+      $('sessionDone').innerHTML = `<span class="done-mark quiet">文</span><h3>${mode === 'review' ? 'Пока нет повторов' : 'Карточки закончились'}</h3><p>${escapeHtml(text)}</p>`;
+    }
     return;
   }
-  $('tapHint').textContent = 'нажми, чтобы увидеть ответ';
-  $('cardLesson').textContent = word.proper ? `Урок ${word.lesson} · текст ${word.text} · имя собственное` : `Урок ${word.lesson} · текст ${word.text} · № ${word.lessonOrder}`;
+  $('sessionDone').hidden = true;
+  $('restartBtn').hidden = true;
+  $('cardLesson').textContent = `Урок ${word.lesson} · слово ${word.lessonOrder}`;
   $('hanzi').textContent = word.hanzi;
   $('pinyin').textContent = word.pinyin;
   $('translation').textContent = word.translation;
-  $('example').textContent = `Источник: ${bookByWordId.get(word.id).subtitle}, стр. ${String(word.page).padStart(3, '0')}`;
-  $('cardProgress').textContent = `Карточка ${index + 1} из ${queue.length}`;
-  $('cardSource').textContent = `Текст ${word.text} · стр. ${String(word.page).padStart(3, '0')}`;
+  $('cardSource').textContent = `${bookByWordId.get(word.id)?.subtitle || activeBook.subtitle} · стр. ${String(word.page).padStart(3, '0')}`;
+  $('cardProgress').textContent = `${index + 1} / ${queue.length}`;
+  $('sessionProgressBar').style.width = `${Math.max(4, index / queue.length * 100)}%`;
+  $('tapHint').textContent = 'Нажми, чтобы открыть ответ';
+  $('againBtn').querySelector('small').textContent = 'Через 10 минут';
+  const record = state.srs[word.id];
+  const nextDelay = reviewIntervals[Math.min((record?.stage || 0), reviewIntervals.length - 1)];
+  $('rememberBtn').querySelector('small').textContent = `Снова через ${formatInterval(nextDelay)}`;
+}
+
+function formatInterval(milliseconds) {
+  const days = Math.round(milliseconds / 86400000);
+  if (days >= 60) return `${Math.round(days / 30)} мес.`;
+  if (days >= 30) return '1 мес.';
+  return `${days} дн.`;
 }
 function flip() {
   if (!queue[index]) return;
   revealed = !revealed;
   document.querySelector('.card-front').hidden = revealed;
   $('cardBack').hidden = !revealed;
+  $('answerPrompt').hidden = !revealed;
+  $('cardActions').hidden = !revealed;
+  $('tapHint').textContent = revealed ? '' : 'Нажми, чтобы открыть ответ';
+}
+
+function noteNewWord(word) {
+  if (state.known.includes(word.id) || state.srs[word.id]) return;
+  if (state.dailyDate !== today()) {
+    state.dailyDate = today();
+    state.dailyWords = [];
+  }
+  if (!state.dailyWords.includes(word.id)) state.dailyWords.push(word.id);
 }
 function answer(kind) {
   const word = queue[index];
-  if (!word) return;
-  for (const list of [state.known, state.review]) {
-    const at = list.indexOf(word.id);
-    if (at >= 0) list.splice(at, 1);
+  if (!word || !revealed) return;
+  noteNewWord(word);
+  const old = state.srs[word.id] || { stage: 0, lapses: 0 };
+  if (kind === 'again') {
+    state.srs[word.id] = { stage: 0, dueAt: Date.now() + againDelay, lapses: (old.lapses || 0) + 1, lastAnswer: 'again', lastSeen: Date.now() };
+    sessionStats.again += 1;
+  } else {
+    if (!state.known.includes(word.id)) state.known.push(word.id);
+    const stage = Math.min((old.stage || 0) + 1, reviewIntervals.length);
+    state.srs[word.id] = { stage, dueAt: Date.now() + reviewIntervals[stage - 1], lapses: old.lapses || 0, lastAnswer: 'remembered', lastSeen: Date.now() };
+    sessionStats.remembered += 1;
   }
-  state[kind].push(word.id);
   save();
-  index += 1;
+  const reinsertCount = (repeatCounts.get(word.id) || 0) + 1;
+  if (kind === 'again') {
+    repeatCounts.set(word.id, reinsertCount);
+    index += 1;
+    // Missed cards return after two more cards; the repeat queue retains textbook order.
+    const insertAt = Math.min(index + 2, queue.length);
+    queue.splice(insertAt, 0, word);
+  } else {
+    repeatCounts.set(word.id, reinsertCount);
+    index += 1;
+  }
   renderCard();
 }
+function replaySession() {
+  queue = [...sessionStartWords];
+  index = 0;
+  repeatCounts = new Map();
+  sessionStats = { remembered: 0, again: 0 };
+  renderCard();
+}
+
 function progress() {
-  $('progressPanel').innerHTML = books.map(book => `<h2 class="progress-heading">${book.subtitle}</h2>` + book.lessons.map(lesson => {
-    const words = lesson.sections.flatMap(section => section.words);
-    const known = words.filter(word => state.known.includes(word.id)).length;
-    const review = words.filter(word => state.review.includes(word.id)).length;
-    return `<div class="progress-book"><strong>Урок ${lesson.number} · ${lesson.title}</strong><div class="progress-line"><span style="width:${100 * known / words.length}%"></span></div><small>Знаю ${known} из ${words.length} · повторить ${review}</small></div>`;
-  }).join('')).join('');
+  const completedWriting = Object.keys(state.writing).filter(id => validIds.has(id) && state.writing[id]).length;
+  const dueTotal = dueWords().length;
+  $('progressContent').innerHTML = `<div class="progress-summary"><article><span>Изучено</span><strong>${learnedCount(allBookWords)}</strong><small>из ${allBookWords.length} слов</small></article><article><span>Ждут повтора</span><strong>${dueTotal}</strong><small>по расписанию</small></article><article><span>Письмо</span><strong>${completedWriting}</strong><small>слов потренировано</small></article></div>` + books.map(book => {
+    const words = book.lessons.flatMap(lesson => lesson.sections.flatMap(section => section.words));
+    const known = learnedCount(words);
+    const percent = words.length ? Math.round(known / words.length * 100) : 0;
+    const lessonsMarkup = book.lessons.map(lesson => {
+      const lessonWords = lesson.sections.flatMap(section => section.words);
+      const lessonKnown = learnedCount(lessonWords);
+      const lessonDue = dueWords(lessonWords).length;
+      const lessonWriting = lessonWords.filter(word => state.writing[word.id]).length;
+      const lessonPercent = lessonWords.length ? Math.round(lessonKnown / lessonWords.length * 100) : 0;
+      return `<article class="progress-lesson"><div class="progress-lesson-line"><strong>${String(lesson.number).padStart(2, '0')} · ${escapeHtml(lesson.title)}</strong><span>${lessonPercent}%</span></div><div class="progress-track"><i style="width:${lessonPercent}%"></i></div><small>${lessonKnown}/${lessonWords.length} изучено · ${lessonDue} к повтору · письмо ${lessonWriting}</small></article>`;
+    }).join('');
+    return `<section class="progress-book-section"><div class="progress-book-header"><div><span class="eyebrow">${escapeHtml(book.label)}</span><h2>${escapeHtml(book.title)}</h2></div><strong>${percent}%</strong></div><div class="progress-track large"><i style="width:${percent}%"></i></div><p class="progress-book-copy">${known} из ${words.length} изучено · ${dueWords(words).length} ждут повтора</p><div class="progress-lessons">${lessonsMarkup}</div></section>`;
+  }).join('');
   show('progress');
 }
+
+function renderGrammar() {
+  const points = Array.isArray(grammarPoints) ? grammarPoints : [];
+  const query = normalize($('grammarSearch').value.trim());
+  const filtered = points.filter(point => matchesSearch({ hanzi: point.pattern, pinyin: point.title, translation: point.explanation }, query));
+  $('grammarFilter').innerHTML = `<button class="grammar-filter-chip active" type="button">New HSK Course 4A <span>${filtered.length}</span></button>`;
+  $('grammarList').innerHTML = filtered.length ? filtered.map(point => `<details class="grammar-card">
+    <summary><span class="grammar-index">${String(point.lesson).padStart(2, '0')}</span><span class="grammar-card-title"><strong>${escapeHtml(point.pattern)}</strong><small>Урок ${point.lesson} · ${escapeHtml(point.title)}</small></span><span class="grammar-chevron">⌄</span></summary>
+    <div class="grammar-body"><p>${escapeHtml(point.explanation)}</p>${point.example ? `<div class="grammar-example"><span>ИЗ УЧЕБНИКА</span><p lang="zh-Hans">${escapeHtml(point.example)}</p>${point.translation ? `<small>${escapeHtml(point.translation)}</small>` : ''}</div>` : ''}<span class="grammar-source">New HSK Course 4A · урок ${point.lesson} · 小语讲堂</span></div>
+  </details>`).join('') : '<div class="empty-state"><span>⌕</span><h3>Ничего не найдено</h3><p>Попробуй другое слово или перевод.</p></div>';
+}
+
+function speakCurrent(event) {
+  event?.stopPropagation();
+  const word = queue[index];
+  if (!word || !('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(word.hanzi);
+  const voices = window.speechSynthesis.getVoices();
+  const chineseVoices = voices.filter(voice => /^(zh|cmn)(-|$)/i.test(voice.lang) || /chinese|mandarin|普通话/i.test(voice.name));
+  const preferred = chineseVoices.find(voice => /zh[-_]?(cn|hans)|普通话|mandarin/i.test(`${voice.lang} ${voice.name}`)) || chineseVoices[0];
+  if (preferred) {
+    utterance.voice = preferred;
+    utterance.lang = preferred.lang;
+  } else {
+    utterance.lang = 'zh-CN';
+  }
+  utterance.rate = 0.88;
+  utterance.pitch = 1;
+  utterance.volume = 1;
+  window.speechSynthesis.speak(utterance);
+}
+
+function openWriting() {
+  const word = queue[index];
+  if (!word) return;
+  writingWord = word;
+  writingChars = [...word.hanzi].filter(character => /[\u3400-\u9FFF\uF900-\uFAFF]/.test(character));
+  writingIndex = 0;
+  writingMistakes = 0;
+  $('writingWordLabel').textContent = `${word.hanzi} · ${word.pinyin} · ${word.translation}`;
+  $('writingFeedback').textContent = 'Проведи пальцем или мышью по подсказке.';
+  $('writingNext').hidden = true;
+  $('writingNext').textContent = 'Следующий иероглиф';
+  $('writingModal').hidden = false;
+  document.body.classList.add('modal-open');
+  loadWritingCharacter();
+}
+function loadWritingCharacter() {
+  const target = $('writerTarget');
+  target.innerHTML = '';
+  writer = null;
+  if (!writingChars.length) {
+    $('writingFeedback').textContent = 'В этом слове нет символа для тренировки письма.';
+    return;
+  }
+  if (typeof HanziWriter === 'undefined') {
+    $('writingFeedback').textContent = 'Тренажёр письма не загрузился. Для него нужно подключение к интернету.';
+    return;
+  }
+  const character = writingChars[writingIndex];
+  $('writingTitle').textContent = `Иероглиф ${writingIndex + 1} из ${writingChars.length}`;
+  try {
+    writer = HanziWriter.create(target, character, {
+      width: 250,
+      height: 250,
+      padding: 18,
+      showOutline: true,
+      showCharacter: false,
+      strokeColor: '#21372d',
+      outlineColor: '#d9e3d2',
+      highlightColor: '#91bd69',
+      drawingColor: '#304d3c',
+      drawingWidth: 24,
+      strokeAnimationSpeed: 1.2,
+      delayBetweenStrokes: 180,
+      onLoadCharDataError: () => { $('writingFeedback').textContent = `Не удалось загрузить порядок черт для «${character}». Проверь подключение.`; }
+    });
+    writer.quiz({
+      onMistake: () => {
+        writingMistakes += 1;
+        $('writingFeedback').textContent = 'Проведи черту в направлении подсказки и продолжай по порядку.';
+      },
+      onCorrectStroke: (strokeData) => {
+        $('writingFeedback').textContent = `Верно · черта ${strokeData.strokeNum + 1}`;
+      },
+      onComplete: () => {
+        $('writingFeedback').textContent = writingIndex + 1 < writingChars.length ? 'Готово. Перейди к следующему иероглифу.' : 'Слово написано. Отличная практика.';
+        $('writingNext').textContent = writingIndex + 1 < writingChars.length ? 'Следующий иероглиф' : 'Готово';
+        $('writingNext').hidden = false;
+        if (writingIndex + 1 >= writingChars.length) {
+          state.writing[writingWord.id] = true;
+          save();
+        }
+      }
+    });
+  } catch {
+    $('writingFeedback').textContent = 'Не удалось открыть тренировку. Попробуй закрыть и открыть её ещё раз.';
+  }
+}
+function closeWriting() {
+  $('writingModal').hidden = true;
+  document.body.classList.remove('modal-open');
+  writer = null;
+}
+
+function openGoal() {
+  $('goalOptions').innerHTML = [5, 10, 15, 20].map(value => `<button type="button" class="goal-option ${state.goal === value ? 'active' : ''}" data-goal="${value}"><strong>${value}</strong><span>новых слов в день</span></button>`).join('');
+  document.querySelectorAll('[data-goal]').forEach(button => button.onclick = () => {
+    state.goal = Number(button.dataset.goal);
+    save();
+    closeGoal();
+    renderLessons();
+  });
+  $('goalModal').hidden = false;
+  document.body.classList.add('modal-open');
+}
+function closeGoal() {
+  $('goalModal').hidden = true;
+  document.body.classList.remove('modal-open');
+}
+
 $('flashcard').onclick = flip;
 $('flashcard').onkeydown = event => {
   if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); flip(); }
 };
-$('knowBtn').onclick = () => answer('known');
-$('unsureBtn').onclick = () => answer('review');
-$('restartBtn').onclick = makeQueue;
+$('againBtn').onclick = () => answer('again');
+$('rememberBtn').onclick = () => answer('remember');
+$('restartBtn').onclick = replaySession;
 $('startAll').onclick = () => startSession();
-$('textFilter').onchange = makeQueue;
 $('searchInput').oninput = makeQueue;
 $('backHome').onclick = () => show('home');
 $('backLessons').onclick = () => openBook(activeBook.id);
 $('progressOpen').onclick = progress;
+$('homeProgressLink').onclick = progress;
 $('progressBack').onclick = () => show('home');
 $('navHome').onclick = () => show('home');
 $('navReview').onclick = () => startSession(null, 'review');
-$('audioBtn').onclick = event => {
-  event.stopPropagation();
-  const word = queue[index];
-  if (!word || !('speechSynthesis' in window)) return;
-  speechSynthesis.cancel();
-  const speech = new SpeechSynthesisUtterance(word.hanzi);
-  speech.lang = 'zh-CN';
-  speechSynthesis.speak(speech);
+$('navGrammar').onclick = () => { renderGrammar(); show('grammar'); };
+$('navProgress').onclick = progress;
+$('audioBtn').onclick = speakCurrent;
+$('answerAudioBtn').onclick = speakCurrent;
+$('writeBtn').onclick = event => { event.stopPropagation(); openWriting(); };
+$('grammarSearch').oninput = renderGrammar;
+$('goalOpen').onclick = openGoal;
+$('goalClose').onclick = closeGoal;
+$('writingClose').onclick = closeWriting;
+$('writingReplay').onclick = () => writer?.animateCharacter();
+$('writingNext').onclick = () => {
+  if (writingIndex + 1 < writingChars.length) {
+    writingIndex += 1;
+    $('writingNext').hidden = true;
+    $('writingFeedback').textContent = 'Проведи пальцем или мышью по подсказке.';
+    loadWritingCharacter();
+  } else closeWriting();
 };
+for (const [id, close] of [['writingModal', closeWriting], ['goalModal', closeGoal]]) {
+  $(id).onclick = event => { if (event.target === $(id)) close(); };
+}
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { closeWriting(); closeGoal(); }
+});
+
 renderBooks();
 renderLessons();
+renderGrammar();
 updateStats();
