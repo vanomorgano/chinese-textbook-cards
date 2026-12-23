@@ -224,3 +224,17 @@ test('every app element reference resolves to a static or generated HTML ID', ()
   assert.deepEqual(missingIds, [], 'all static app references have HTML elements');
   for (const id of generatedIds) assert.ok(app.includes(`id="${id}"`), `${id} is created in app.js`);
 });
+
+test('dark theme overrides the light surfaces for grammar and progress cards', () => {
+  const css = fs.readFileSync(path.join(root, 'style.css'), 'utf8');
+  const declarations = selector => {
+    const position = css.indexOf(selector);
+    assert.notEqual(position, -1, `dark rule exists for ${selector}`);
+    const start = css.indexOf('{', position);
+    return css.slice(start, css.indexOf('}', start) + 1);
+  };
+  assert.match(declarations(':root[data-theme="dark"] #grammar .grammar-card'), /background:\s*var\(--card\)/);
+  assert.match(declarations(':root[data-theme="dark"] #progress .progress-summary article'), /background:\s*var\(--card\)/);
+  assert.match(declarations(':root[data-theme="dark"] #progress .progress-book-section'), /background:\s*var\(--card\)/);
+  assert.match(declarations(':root[data-theme="dark"] #progress .progress-track'), /background:\s*#38433a/);
+});
