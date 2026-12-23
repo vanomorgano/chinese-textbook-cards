@@ -87,7 +87,12 @@ function learnedCount(words) {
   return words.filter(word => state.known.includes(word.id)).length;
 }
 function writeState() {
-  localStorage.setItem(storageKey, JSON.stringify(state));
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state));
+    return true;
+  } catch {
+    return false;
+  }
 }
 function updateStats() {
   if (state.dailyDate !== today()) {
@@ -110,7 +115,7 @@ function updateStats() {
   if (lessons.length) renderLessons();
 }
 function save() {
-  writeState();
+  $('storageNotice').hidden = writeState();
   updateStats();
 }
 
@@ -741,7 +746,7 @@ $('rememberBtn').onclick = () => answer('remember');
 $('restartBtn').onclick = replaySession;
 $('startAll').onclick = () => startSession();
 $('startLessonCards').onclick = () => startSession(selectedLesson);
-$('searchInput').oninput = makeQueue;
+$('searchInput').oninput = () => makeQueue();
 $('lessonWordSearch').oninput = renderLessonWords;
 $('homeLink').onclick = event => { event.preventDefault(); show('home'); };
 $('backHome').onclick = () => show('home');
