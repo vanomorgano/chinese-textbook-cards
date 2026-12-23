@@ -699,6 +699,14 @@ body.study-lock .action { min-height: 52px; }
 
 :root[data-theme="dark"] #grammar.laoshi-study,
 :root[data-theme="dark"] #progress.laoshi-study { border-color: #303a32; background: #1d241f; color: var(--ink); }
+:root[data-theme="dark"] #grammar .grammar-card,
+:root[data-theme="dark"] #progress .progress-summary article,
+:root[data-theme="dark"] #progress .progress-book-section {
+  border-color: var(--line);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .14);
+}
 :root[data-theme="dark"] #grammar .deck-heading h1,
 :root[data-theme="dark"] #progress .deck-heading h1,
 :root[data-theme="dark"] #grammar .grammar-card-title strong,
@@ -723,6 +731,7 @@ body.study-lock .action { min-height: 52px; }
 :root[data-theme="dark"] #grammar .grammar-example { background: #2b342d; }
 :root[data-theme="dark"] #progress .progress-hero { border-color: var(--line); background: var(--card); box-shadow: var(--shadow); }
 :root[data-theme="dark"] #progress .progress-hero-ring { background: radial-gradient(closest-side, var(--card) 76%, transparent 78% 100%), conic-gradient(#82bb70 var(--progress), #3a453c 0deg); }
+:root[data-theme="dark"] #progress .progress-track { background: #38433a; }
 :root[data-theme="dark"] #progress .progress-hero-ring strong,
 :root[data-theme="dark"] #progress .progress-hero-copy h2 { color: #eef2eb; }
 :root[data-theme="dark"] #progress .progress-goal { border-color: #3b473e; background: #2a322c; color: #c4cec1; }
