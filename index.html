@@ -6,14 +6,15 @@
   <meta name="theme-color" content="#f6f7f4">
   <meta name="description" content="Карточки китайских слов из двух учебников New HSK Course 3 и 4 上.">
   <title>字字 · Китайские карточки</title>
+  <script src="theme.js?v=2"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="style.css?v=27">
+  <link rel="stylesheet" href="style.css?v=28">
   <script defer src="vocabulary.js?v=7"></script>
   <script defer src="vocabulary3.js?v=4"></script>
-  <script defer src="app.js?v=17"></script>
+  <script defer src="app.js?v=18"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -22,8 +23,12 @@
         <span class="brand-mark">字</span>
         <span>字字<small>китайский по учебникам</small></span>
       </a>
-      <button class="icon-btn" id="progressOpen" aria-label="Мой прогресс" title="Мой прогресс">◔</button>
+      <div class="topbar-actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" type="button" aria-label="Тёмная тема" aria-pressed="false" title="Включить тёмную тему"><span class="theme-icon" aria-hidden="true">☾</span></button>
+        <button class="icon-btn" id="progressOpen" aria-label="Мой прогресс" title="Мой прогресс">◔</button>
+      </div>
     </header>
+    <p class="storage-notice" id="storageNotice" role="status" aria-live="polite" hidden>Прогресс не сохраняется в этом браузере. Проверь разрешение на сохранение данных.</p>
 
     <main>
       <section id="home" class="view active">
