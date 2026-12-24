@@ -34,6 +34,7 @@ class FakeElement {
     this.innerHTML = '';
   }
   addEventListener(type, handler) { this.listeners[type] = handler; }
+  removeEventListener(type, handler) { if (this.listeners[type] === handler) delete this.listeners[type]; }
   setAttribute(name, value) { this.attributes[name] = String(value); }
   querySelector(selector) {
     if (!this.children.has(selector)) this.children.set(selector, new FakeElement(`${this.id}:${selector}`));
@@ -237,4 +238,23 @@ test('dark theme overrides the light surfaces for grammar and progress cards', (
   assert.match(declarations(':root[data-theme="dark"] #progress .progress-summary article'), /background:\s*var\(--card\)/);
   assert.match(declarations(':root[data-theme="dark"] #progress .progress-book-section'), /background:\s*var\(--card\)/);
   assert.match(declarations(':root[data-theme="dark"] #progress .progress-track'), /background:\s*#38433a/);
+});
+
+test('a swipe starts the next card when the exit transition ends', () => {
+  const css = fs.readFileSync(path.join(root, 'style.css'), 'utf8');
+  const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
+  assert.match(css, /--card-exit-duration:\s*260ms/);
+  assert.match(css, /--card-enter-duration:\s*220ms/);
+  assert.match(app, /const cardSwipeExitDuration = 260/);
+
+  const { context, elements } = loadApp();
+  vm.runInContext('startSession()', context);
+  vm.runInContext('cardGesture = { pointerId: 7, x: 0, y: 0, axis: "horizontal" }', context);
+  vm.runInContext('endCardGesture({ pointerId: 7, clientX: 100, clientY: 0 })', context);
+  assert.equal(vm.runInContext('index', context), 0, 'wait for the outgoing card to finish');
+
+  const card = elements.get('flashcard');
+  assert.equal(typeof card.listeners.transitionend, 'function');
+  card.listeners.transitionend({ target: card, propertyName: 'transform' });
+  assert.equal(vm.runInContext('index', context), 1, 'advance immediately after the exit transition');
 });

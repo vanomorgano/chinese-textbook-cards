@@ -12,6 +12,8 @@ const oldStorageKey = 'zizi-progress-v2';
 const reviewIntervals = [1, 3, 7, 14, 30, 60, 90].map(days => days * 24 * 60 * 60 * 1000);
 const againDelay = 10 * 60 * 1000;
 const defaultGoal = 10;
+const cardSwipeExitDuration = 260;
+const cardEnterDuration = 220;
 
 function readStorage() {
   for (const key of [storageKey, oldStorageKey]) {
@@ -326,10 +328,9 @@ function renderCard() {
   const nextDelay = reviewIntervals[Math.min((record?.stage || 0), reviewIntervals.length - 1)];
   $('rememberBtn').querySelector('small').textContent = `Снова через ${formatInterval(nextDelay)}`;
   if (word) {
-    requestAnimationFrame(() => {
-      if (!$('flashcard').hidden && queue[index] === word) card.classList.add('card-enter');
-    });
-    cardEnterTimer = window.setTimeout(() => card.classList.remove('card-enter'), 300);
+    void card.offsetWidth;
+    card.classList.add('card-enter');
+    cardEnterTimer = window.setTimeout(() => card.classList.remove('card-enter'), cardEnterDuration);
   }
 }
 
@@ -412,14 +413,26 @@ function endCardGesture(event) {
     const tilt = direction === 'right' ? 8 : -8;
     card.style.transform = `translateX(${direction === 'right' ? '110vw' : '-110vw'}) rotate(${tilt}deg) scale(.84)`;
     card.style.opacity = '0';
-    window.setTimeout(() => {
+    let finished = false;
+    let fallbackTimer = 0;
+    const finishExit = () => {
+      if (finished) return;
+      finished = true;
+      window.clearTimeout(fallbackTimer);
+      card.removeEventListener('transitionend', onTransitionEnd);
       card.classList.add('swipe-reset');
       clearCardGesture();
       void card.offsetWidth;
       card.classList.remove('swipe-reset');
       cardExitAnimating = false;
       answer(kind);
-    }, 420);
+    };
+    const onTransitionEnd = event => {
+      if (event.target === card && event.propertyName === 'transform') finishExit();
+    };
+    card.addEventListener('transitionend', onTransitionEnd);
+    const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    fallbackTimer = window.setTimeout(finishExit, reducedMotion ? 0 : cardSwipeExitDuration + 80);
     return;
   }
   clearCardGesture();

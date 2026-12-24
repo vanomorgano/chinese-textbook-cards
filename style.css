@@ -14,6 +14,8 @@
   --shadow: 0 16px 44px rgba(34, 52, 39, .075);
   --motion-fast: 140ms;
   --motion-ui: 200ms;
+  --card-exit-duration: 260ms;
+  --card-enter-duration: 220ms;
   --motion-ease: cubic-bezier(.22, .72, .24, 1);
 }
 
@@ -158,7 +160,7 @@ button { -webkit-tap-highlight-color: transparent; }
 .flashcard.dragging { cursor: grabbing; transition: none; }
 .flashcard.swipe-exit-right, .flashcard.swipe-exit-left {
   box-shadow: 0 12px 30px rgba(34, 52, 39, .03);
-  transition: transform 420ms cubic-bezier(.16, .84, .24, 1), opacity 420ms ease-out, box-shadow var(--motion-fast) ease;
+  transition: transform var(--card-exit-duration) cubic-bezier(.16, .84, .24, 1), opacity var(--card-exit-duration) ease-out, box-shadow var(--motion-fast) ease;
 }
 .flashcard.swipe-reset { transition: none !important; }
 .swipe-stamp, #swipeKnow, #swipeAgain { display: none !important; }
@@ -388,7 +390,7 @@ body.study-lock .action { min-height: 52px; }
 }
 .card-front { align-items: center; justify-content: center; }
 .card-back { align-items: center; justify-content: center; padding: 14px 3px 0; text-align: center; }
-.flashcard.card-enter { animation: flashcard-enter 50ms cubic-bezier(.22, .61, .36, 1) both; will-change: transform, opacity; }
+.flashcard.card-enter { animation: flashcard-enter var(--card-enter-duration) cubic-bezier(.2, .8, .2, 1) both; will-change: transform, opacity; }
 @keyframes flashcard-enter {
   from { opacity: 0; transform: translateY(20px) scale(.84); }
   to { opacity: 1; transform: translateY(0) scale(1); }
